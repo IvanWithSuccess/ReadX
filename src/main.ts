@@ -35,6 +35,7 @@ import {
 } from './storage/settings';
 import { createCalibrationModal } from './ui/calibration-modal';
 import { ICONS } from './ui/icons';
+import { createInstallModal, isRunningStandalone } from './ui/install-modal';
 import { createLibraryModal } from './ui/library-modal';
 import { createSettingsModal } from './ui/settings-modal';
 import { createStage } from './ui/stage';
@@ -100,7 +101,7 @@ async function bootstrap(): Promise<void> {
   const installBtn = document.createElement('button');
   installBtn.type = 'button';
   installBtn.className = 'icon-btn install-pill';
-  installBtn.hidden = true;
+  installBtn.hidden = isRunningStandalone();
 
   const libraryBtn = document.createElement('button');
   libraryBtn.type = 'button';
@@ -318,12 +319,25 @@ async function bootstrap(): Promise<void> {
     },
   });
 
+  const installModal = createInstallModal(async () => {
+    if (!deferredInstallPrompt) return false;
+    await deferredInstallPrompt.prompt();
+    const choice = await deferredInstallPrompt.userChoice;
+    if (choice.outcome === 'accepted') {
+      deferredInstallPrompt = null;
+      installBtn.hidden = true;
+      return true;
+    }
+    return false;
+  });
+
   const settingsModal = createSettingsModal({
     onChange: (patch) => applySettingsPatch(patch),
     onStartCalibration: () => openCalibration(),
     onResetAll: () => handleResetAllSettings(),
     onCheckUpdates: () => updater.checkNow(),
     onPreviewBeat: (mode) => beatEngine.preview(mode),
+    onOpenInstallGuide: () => openInstallGuide(),
   });
 
   settingsModal.dialog.addEventListener('close', () => {
@@ -342,6 +356,7 @@ async function bootstrap(): Promise<void> {
     tocModal.dialog,
     settingsModal.dialog,
     calibrationModal.dialog,
+    installModal.dialog,
   );
 
   // =========================================================================
@@ -728,6 +743,11 @@ async function bootstrap(): Promise<void> {
     calibrationModal.open(settings.language, t());
   }
 
+  function openInstallGuide(): void {
+    engine.pause();
+    installModal.open(t(), Boolean(deferredInstallPrompt));
+  }
+
   // =========================================================================
   // Subscribe to RSVP Engine updates
   // =========================================================================
@@ -796,7 +816,7 @@ async function bootstrap(): Promise<void> {
     if (document.fullscreenElement) {
       void document.exitFullscreen();
     } else {
-      void document.documentElement.requestFullscreen().catch(() => {});
+      void document.documentElement.requestFullscreen().catch(() => { });
     }
   });
 
@@ -809,187 +829,183 @@ async function bootstrap(): Promise<void> {
   window.addEventListener('appinstalled', () => {
     deferredInstallPrompt = null;
     installBtn.hidden = true;
+    installModal.close();
   });
 
-  installBtn.addEventListener('click', async () => {
-    if (!deferredInstallPrompt) return;
-    await deferredInstallPrompt.prompt();
-    const choice = await deferredInstallPrompt.userChoice;
-    if (choice.outcome === 'accepted') {
-      deferredInstallPrompt = null;
-      installBtn.hidden = true;
-    }
-  });
+    installBtn.addEventListener('click', () => {
+      openInstallGuide();
+    });
 
-  // Keyboard controls
-  window.addEventListener('keydown', (e) => {
-    const anyModalOpen =
-      libraryModal.dialog.open ||
-      tocModal.dialog.open ||
-      settingsModal.dialog.open ||
-      calibrationModal.dialog.open;
-    if (anyModalOpen) return;
+    // Keyboard controls
+    window.addEventListener('keydown', (e) => {
+      const anyModalOpen =
+        libraryModal.dialog.open ||
+        tocModal.dialog.open ||
+        settingsModal.dialog.open ||
+      calibrationModal.dialog.open ||
+        installModal.dialog.open;
+      if (anyModalOpen) return;
 
-    const target = e.target as HTMLElement | null;
-    if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) {
-      return;
-    }
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) {
+        return;
+      }
 
-    switch (e.code) {
-      case 'Space':
-        e.preventDefault();
-        beatEngine.unlock();
-        engine.toggle();
-        break;
-      case 'ArrowLeft':
-        e.preventDefault();
-        engine.stepWords(e.shiftKey ? -50 : -10);
-        break;
-      case 'ArrowRight':
-        e.preventDefault();
-        engine.stepWords(e.shiftKey ? 50 : 10);
-        break;
-      case 'ArrowUp':
-        e.preventDefault();
-        adjustWpm(25);
-        break;
-      case 'ArrowDown':
-        e.preventDefault();
-        adjustWpm(-25);
-        break;
-      case 'BracketLeft':
-      case 'KeyR':
-        e.preventDefault();
-        engine.previousSentence();
-        break;
-      case 'BracketRight':
-        e.preventDefault();
-        engine.nextSentence();
-        break;
-      case 'KeyB':
-        e.preventDefault();
-        engine.pause();
-        void toggleBookmarkAtCurrentPosition();
-        break;
-      case 'KeyM':
-        e.preventDefault();
-        toggleQuickBeat();
-        break;
-      case 'KeyF':
-        if (document.fullscreenEnabled) {
+      switch (e.code) {
+        case 'Space':
           e.preventDefault();
-          if (document.fullscreenElement) {
-            void document.exitFullscreen();
-          } else {
-            void document.documentElement.requestFullscreen().catch(() => {});
+          beatEngine.unlock();
+          engine.toggle();
+          break;
+        case 'ArrowLeft':
+          e.preventDefault();
+          engine.stepWords(e.shiftKey ? -50 : -10);
+          break;
+        case 'ArrowRight':
+          e.preventDefault();
+          engine.stepWords(e.shiftKey ? 50 : 10);
+          break;
+        case 'ArrowUp':
+          e.preventDefault();
+          adjustWpm(25);
+          break;
+        case 'ArrowDown':
+          e.preventDefault();
+          adjustWpm(-25);
+          break;
+        case 'BracketLeft':
+        case 'KeyR':
+          e.preventDefault();
+          engine.previousSentence();
+          break;
+        case 'BracketRight':
+          e.preventDefault();
+          engine.nextSentence();
+          break;
+        case 'KeyB':
+          e.preventDefault();
+          engine.pause();
+          void toggleBookmarkAtCurrentPosition();
+          break;
+        case 'KeyM':
+          e.preventDefault();
+          toggleQuickBeat();
+          break;
+        case 'KeyF':
+          if (document.fullscreenEnabled) {
+            e.preventDefault();
+            if (document.fullscreenElement) {
+              void document.exitFullscreen();
+            } else {
+              void document.documentElement.requestFullscreen().catch(() => { });
+            }
           }
-        }
-        break;
-      case 'KeyL':
-        e.preventDefault();
-        openLibrary();
-        break;
-      case 'KeyT':
-        if (activeBook) {
+          break;
+        case 'KeyL':
           e.preventDefault();
-          openToc();
-        }
-        break;
-      case 'KeyS':
-        e.preventDefault();
-        openSettings();
-        break;
-    }
-  });
+          openLibrary();
+          break;
+        case 'KeyT':
+          if (activeBook) {
+            e.preventDefault();
+            openToc();
+          }
+          break;
+        case 'KeyS':
+          e.preventDefault();
+          openSettings();
+          break;
+      }
+    });
 
-  // Global drag-and-drop file import
-  let dragDepth = 0;
-  window.addEventListener('dragenter', (e) => {
-    if (!e.dataTransfer?.types.includes('Files')) return;
-    e.preventDefault();
-    dragDepth += 1;
-    dropOverlay.hidden = false;
-  });
+    // Global drag-and-drop file import
+    let dragDepth = 0;
+    window.addEventListener('dragenter', (e) => {
+      if (!e.dataTransfer?.types.includes('Files')) return;
+      e.preventDefault();
+      dragDepth += 1;
+      dropOverlay.hidden = false;
+    });
 
-  window.addEventListener('dragover', (e) => {
-    if (!e.dataTransfer?.types.includes('Files')) return;
-    e.preventDefault();
-  });
+    window.addEventListener('dragover', (e) => {
+      if (!e.dataTransfer?.types.includes('Files')) return;
+      e.preventDefault();
+    });
 
-  window.addEventListener('dragleave', () => {
-    dragDepth = Math.max(0, dragDepth - 1);
-    if (dragDepth === 0) {
+    window.addEventListener('dragleave', () => {
+      dragDepth = Math.max(0, dragDepth - 1);
+      if (dragDepth === 0) {
+        dropOverlay.hidden = true;
+      }
+    });
+
+    window.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dragDepth = 0;
       dropOverlay.hidden = true;
-    }
-  });
+      if (e.dataTransfer?.files?.length) {
+        void handleImportFiles(e.dataTransfer.files);
+      }
+    });
 
-  window.addEventListener('drop', (e) => {
-    e.preventDefault();
-    dragDepth = 0;
-    dropOverlay.hidden = true;
-    if (e.dataTransfer?.files?.length) {
-      void handleImportFiles(e.dataTransfer.files);
-    }
-  });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        engine.pause();
+        beatEngine.stop();
+        scheduleProgressSave(true);
+      }
+    });
 
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      engine.pause();
-      beatEngine.stop();
+    window.addEventListener('pagehide', () => {
       scheduleProgressSave(true);
+    });
+
+    window.addEventListener('resize', () => {
+      const snap = engine.getSnapshot();
+      stage.renderWord(
+        activeBook?.tokens ?? [],
+        snap.index,
+        snap.chunk,
+        settings,
+        snap.isFinished,
+        snap.isPlaying,
+        t(),
+      );
+    });
+
+    // =========================================================================
+    // Initial Load
+    // =========================================================================
+
+    syncStaticLabels();
+
+    try {
+      libraryBooks = await listBooks();
+      const lastId = getLastBookId();
+
+      if (lastId && libraryBooks.some((b) => b.id === lastId)) {
+        await openBookById(lastId);
+      } else if (libraryBooks.length > 0) {
+        await openBookById(libraryBooks[0].id);
+      } else {
+        await ensureSampleForLanguage(settings.language);
+      }
+    } catch {
+      const sample = getSampleBook(settings.language);
+      activeBook = {
+        ...sample,
+        id: 'ephemeral-sample',
+        wordCount: sample.tokens.length,
+        currentIndex: 0,
+        addedAt: Date.now(),
+        lastReadAt: Date.now(),
+        isSample: true,
+        bookmarks: [],
+      };
+      bookTitleEl.textContent = activeBook.title;
+      engine.load(activeBook.tokens, 0);
+      renderBookmarkTicks();
     }
-  });
-
-  window.addEventListener('pagehide', () => {
-    scheduleProgressSave(true);
-  });
-
-  window.addEventListener('resize', () => {
-    const snap = engine.getSnapshot();
-    stage.renderWord(
-      activeBook?.tokens ?? [],
-      snap.index,
-      snap.chunk,
-      settings,
-      snap.isFinished,
-      snap.isPlaying,
-      t(),
-    );
-  });
-
-  // =========================================================================
-  // Initial Load
-  // =========================================================================
-
-  syncStaticLabels();
-
-  try {
-    libraryBooks = await listBooks();
-    const lastId = getLastBookId();
-
-    if (lastId && libraryBooks.some((b) => b.id === lastId)) {
-      await openBookById(lastId);
-    } else if (libraryBooks.length > 0) {
-      await openBookById(libraryBooks[0].id);
-    } else {
-      await ensureSampleForLanguage(settings.language);
-    }
-  } catch {
-    const sample = getSampleBook(settings.language);
-    activeBook = {
-      ...sample,
-      id: 'ephemeral-sample',
-      wordCount: sample.tokens.length,
-      currentIndex: 0,
-      addedAt: Date.now(),
-      lastReadAt: Date.now(),
-      isSample: true,
-      bookmarks: [],
-    };
-    bookTitleEl.textContent = activeBook.title;
-    engine.load(activeBook.tokens, 0);
-    renderBookmarkTicks();
   }
-}
 
 void bootstrap();

@@ -133,6 +133,18 @@ export interface Translations {
   updateInstalling: string;
   updateDeferred: string;
   updateUnavailable: string;
+  // Install PWA Guide modal
+  installModalTitle: string;
+  installModalLead: string;
+  installNowBtn: string;
+  installNativeHint: string;
+  installPlatformDesktop: string;
+  installStepsIos: string[];
+  installStepsAndroid: string[];
+  installStepsDesktop: string[];
+  installIosSafariNote: string;
+  installBenefitsNote: string;
+  installSettingsHint: string;
   // Speed Calibration Test
   calTitle: string;
   calIntroLead: string;
@@ -302,6 +314,30 @@ const RU: Translations = {
   updateInstalling: 'Устанавливаем новую версию ReadX…',
   updateDeferred: 'Обновление готово и установится на паузе',
   updateUnavailable: 'Доступно после установки или онлайн',
+  installModalTitle: 'Установить ReadX',
+  installModalLead:
+    'Добавьте ReadX на главный экран телефона или компьютера — оно откроется на весь экран без адресной строки и будет работать оффлайн.',
+  installNowBtn: 'Установить сейчас',
+  installNativeHint: 'Браузер поддерживает быструю установку в один клик.',
+  installPlatformDesktop: 'Компьютер',
+  installStepsIos: [
+    'Нажмите кнопку «Поделиться» (квадрат со стрелкой вверх) на нижней панели Safari.',
+    'Пролистайте меню ниже и выберите «На экран „Домой“».',
+    'Нажмите «Добавить» в правом верхнем углу — иконка ReadX появится на главном экране.',
+  ],
+  installStepsAndroid: [
+    'Нажмите на меню браузера (три точки ⋮) в правом верхнем углу Chrome или Edge.',
+    'Выберите «Установить приложение» или «Добавить на главный экран».',
+    'Подтвердите установку — ReadX появится среди ваших приложений.',
+  ],
+  installStepsDesktop: [
+    'В адресной строке Chrome или Edge справа нажмите на иконку установки приложения.',
+    'Нажмите «Установить» в появившемся окне.',
+    'В Safari на Mac: меню «Файл» → «Добавить в Dock».',
+  ],
+  installIosSafariNote: 'Если вы открыли ссылку внутри Telegram или другого мессенджера — сначала нажмите «Открыть в Safari».',
+  installBenefitsNote: 'Все книги, настройки и прогресс сохраняются локально, а свежие версии ставятся автоматически.',
+  installSettingsHint: 'Инструкция для iPhone, Android и ПК · работает оффлайн',
   calTitle: 'Подбор скорости',
   calIntroLead: 'Найдём ваш комфортный темп',
   calIntroDesc:
@@ -471,6 +507,30 @@ const EN: Translations = {
   updateInstalling: 'Updating ReadX to the latest release…',
   updateDeferred: 'Update ready — will apply when you pause',
   updateUnavailable: 'Available online or in installed PWA',
+  installModalTitle: 'Install ReadX',
+  installModalLead:
+    'Add ReadX to your home screen or desktop for a clean fullscreen app experience that works completely offline.',
+  installNowBtn: 'Install now',
+  installNativeHint: 'Your browser supports instant one-tap installation.',
+  installPlatformDesktop: 'Desktop',
+  installStepsIos: [
+    'Tap the Share button (square with an upward arrow) in the Safari bottom bar.',
+    'Scroll down and choose “Add to Home Screen”.',
+    'Tap “Add” in the top-right corner — ReadX appears right on your home screen.',
+  ],
+  installStepsAndroid: [
+    'Tap the browser menu (three dots ⋮) in the top-right corner of Chrome or Edge.',
+    'Select “Install app” or “Add to Home screen”.',
+    'Confirm — ReadX installs alongside your regular apps.',
+  ],
+  installStepsDesktop: [
+    'Click the Install icon on the right side of the address bar in Chrome or Edge.',
+    'Confirm “Install” in the prompt.',
+    'On Safari for Mac: File → “Add to Dock”.',
+  ],
+  installIosSafariNote: 'If you opened ReadX inside an in-app browser (like Telegram), open it in Safari first.',
+  installBenefitsNote: 'Your books, bookmarks, and settings stay local, and new releases update automatically.',
+  installSettingsHint: 'Guide for iPhone, Android & Desktop · works offline',
   calTitle: 'Speed calibration',
   calIntroLead: 'Find your natural reading pace',
   calIntroDesc:

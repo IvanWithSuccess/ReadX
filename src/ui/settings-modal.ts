@@ -10,6 +10,7 @@ import {
 } from '../storage/settings';
 import { attachLightDismissFallback } from './dialogs';
 import { ICONS } from './icons';
+import { isRunningStandalone } from './install-modal';
 
 export interface SettingsModalController {
   dialog: HTMLDialogElement;
@@ -29,6 +30,7 @@ export function createSettingsModal(callbacks: {
   onResetAll: () => void;
   onCheckUpdates: () => Promise<'updating' | 'up-to-date' | 'unavailable'>;
   onPreviewBeat: (mode: BeatMode) => void;
+  onOpenInstallGuide: () => void;
 }): SettingsModalController {
   const dialog = document.createElement('dialog');
   dialog.className = 'sheet-dialog sheet-right';
@@ -595,6 +597,24 @@ export function createSettingsModal(callbacks: {
 
     const aboutGroup = document.createElement('div');
     aboutGroup.className = 'settings-group';
+
+    if (!isRunningStandalone()) {
+      const installRowBtn = document.createElement('button');
+      installRowBtn.type = 'button';
+      installRowBtn.className = 'settings-link-cell';
+      installRowBtn.innerHTML = `
+        <span class="setting-label-group">
+          <span class="setting-label">${t.installModalTitle}</span>
+          <span class="setting-hint">${t.installSettingsHint}</span>
+        </span>
+        ${ICONS.download}
+      `;
+      installRowBtn.addEventListener('click', () => {
+        dialog.close();
+        callbacks.onOpenInstallGuide();
+      });
+      aboutGroup.append(installRowBtn);
+    }
 
     const siteLink = document.createElement('a');
     siteLink.className = 'settings-link-cell';

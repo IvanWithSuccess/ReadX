@@ -8,10 +8,13 @@ html,
 body {
   margin: 0;
   padding: 0;
+  width: 100%;
+  max-width: 100%;
   height: 100%;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   touch-action: manipulation;
@@ -19,6 +22,8 @@ body {
 }
 
 #app {
+  width: 100%;
+  max-width: 100%;
   height: 100%;
 }
 
@@ -106,13 +111,11 @@ textarea:focus-visible {
 .rx-range::-webkit-slider-runnable-track {
   height: 3px;
   border-radius: 3px;
-  background: linear-gradient(
-    to right,
-    var(--orp-color) 0%,
-    var(--orp-color) var(--slider-pct, 0%),
-    var(--border-strong) var(--slider-pct, 0%),
-    var(--border-strong) 100%
-  );
+  background: linear-gradient(to right,
+      var(--orp-color) 0%,
+      var(--orp-color) var(--slider-pct, 0%),
+      var(--border-strong) var(--slider-pct, 0%),
+      var(--border-strong) 100%);
 }
 
 .rx-range::-webkit-slider-thumb {
@@ -161,9 +164,11 @@ textarea:focus-visible {
 .reader-shell {
   position: relative;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
   height: 100dvh;
   width: 100%;
+  max-width: 100%;
   overflow: hidden;
   background: var(--bg);
   user-select: none;
@@ -201,6 +206,9 @@ textarea:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   padding: 14px 20px;
   z-index: 10;
   transition: opacity 220ms ease, transform 220ms ease;
@@ -210,8 +218,10 @@ textarea:focus-visible {
   display: flex;
   align-items: center;
   gap: 11px;
+  flex: 1 1 0;
   min-width: 0;
   max-width: min(460px, 60vw);
+  overflow: hidden;
   padding: 6px 10px 6px 6px;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
@@ -347,6 +357,8 @@ textarea:focus-visible {
   align-items: center;
   justify-content: center;
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   height: 100%;
   padding: 0 16px;
   cursor: pointer;
@@ -357,6 +369,8 @@ textarea:focus-visible {
 .reticle-frame {
   position: relative;
   width: min(860px, 100%);
+  min-width: 0;
+  max-width: 100%;
   padding: clamp(28px, 6vh, 52px) 0;
   display: flex;
   flex-direction: column;
@@ -407,6 +421,9 @@ textarea:focus-visible {
 /* 3-column grid locks the ORP pivot glyph at EXACT 50% horizontal center */
 .word-display {
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: baseline;
@@ -420,6 +437,7 @@ textarea:focus-visible {
 }
 
 .word-before {
+  min-width: 0;
   justify-self: end;
   white-space: pre;
   color: var(--text);
@@ -433,6 +451,7 @@ textarea:focus-visible {
 }
 
 .word-after {
+  min-width: 0;
   justify-self: start;
   white-space: pre;
   color: var(--text);
@@ -525,6 +544,8 @@ textarea:focus-visible {
   flex-direction: column;
   gap: 12px;
   width: min(680px, 100%);
+  min-width: 0;
+  max-width: 100%;
   margin: 0 auto;
   padding: 8px 20px 18px;
   z-index: 10;
@@ -711,6 +732,9 @@ textarea:focus-visible {
   justify-content: center;
   gap: 6px;
   flex-wrap: wrap;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .quick-preset-chip {
@@ -877,6 +901,7 @@ dialog.sheet-dialog[open] {
     opacity: 0;
     transform: translateX(24px);
   }
+
   dialog.sheet-dialog[open].sheet-left {
     opacity: 0;
     transform: translateX(-24px);
@@ -1145,24 +1170,28 @@ dialog.cal-dialog::backdrop {
   gap: 10px;
 }
 
-.settings-cell + .settings-cell {
+.settings-cell+.settings-cell {
   border-top: 1px solid var(--border);
 }
 
 .settings-link-cell {
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   padding: 12px 14px;
+  border: 0;
+  background: transparent;
+  text-align: left;
   color: inherit;
   text-decoration: none;
   transition: background-color 140ms ease;
 }
 
-.settings-link-cell + .settings-link-cell,
-.settings-link-cell + .settings-cell,
-.settings-cell + .settings-link-cell {
+.settings-link-cell+.settings-link-cell,
+.settings-link-cell+.settings-cell,
+.settings-cell+.settings-link-cell {
   border-top: 1px solid var(--border);
 }
 
@@ -1910,19 +1939,33 @@ dialog.cal-dialog[open] {
 
 /* Scrollbar fallback for older WebKit without scrollbar-color */
 @supports not (scrollbar-color: auto) {
+
   .sheet-body::-webkit-scrollbar,
   .cal-body::-webkit-scrollbar {
     width: 6px;
   }
+
   .sheet-body::-webkit-scrollbar-thumb,
   .cal-body::-webkit-scrollbar-thumb {
     background: var(--border-strong);
     border-radius: 4px;
   }
+
   .sheet-body::-webkit-scrollbar-track,
   .cal-body::-webkit-scrollbar-track {
     background: transparent;
   }
+}
+
+.install-guide-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text);
 }
 
 /* =========================================================================
@@ -1947,13 +1990,13 @@ dialog.cal-dialog[open] {
 
   .icon-btn,
   .step-btn {
-    min-width: 42px;
-    height: 42px;
+    min-width: 38px;
+    height: 40px;
   }
 
   .wpm-step-btn {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
   }
 }
 
@@ -2062,6 +2105,13 @@ dialog.cal-dialog[open] {
     font-size: 12px;
   }
 
+  .install-pill {
+    padding: 0 8px;
+    border-color: transparent;
+    background: transparent;
+    color: var(--text-muted);
+  }
+
   .install-pill span {
     display: none;
   }
@@ -2089,6 +2139,7 @@ dialog.cal-dialog[open] {
   }
 
   @starting-style {
+
     dialog.sheet-dialog[open].sheet-right,
     dialog.sheet-dialog[open].sheet-left {
       opacity: 0;
@@ -2187,6 +2238,7 @@ dialog.cal-dialog[open] {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
