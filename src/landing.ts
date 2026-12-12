@@ -2,7 +2,7 @@ import './styles/tokens.css';
 import './styles/landing.css';
 
 import { APP_VERSION, resolveGithubRepoUrl } from './config/app-meta';
-import { splitOrp } from './core/orp';
+import { computeFitWordScale, splitOrp } from './core/orp';
 import { computeChunkDelayMs, tokenizeSections } from './core/tokenizer';
 import type { Language } from './core/types';
 import { applySettingsToDocument, loadSettings, saveSettings } from './storage/settings';
@@ -275,8 +275,8 @@ function bootstrapLanding(): void {
             </nav>
             <div class="header-actions">
               <button type="button" class="lang-toggle" id="landing-lang-btn">${lang === 'ru' ? 'EN' : 'RU'}</button>
-              <a href="${githubUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-                ${GITHUB_ICON}<span>${c.github}</span>
+              <a href="${githubUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost header-github-btn" aria-label="${c.github}">
+                ${GITHUB_ICON}<span class="header-github-label">${c.github}</span>
               </a>
               <a href="./" class="btn btn-primary">${c.openReader}</a>
             </div>
@@ -436,6 +436,7 @@ function bootstrapLanding(): void {
     });
 
     // Wire live RSVP hero demo
+    const demoWordEl = root.querySelector<HTMLElement>('#demo-word')!;
     const beforeEl = root.querySelector<HTMLSpanElement>('#demo-word .before')!;
     const pivotEl = root.querySelector<HTMLSpanElement>('#demo-word .pivot')!;
     const afterEl = root.querySelector<HTMLSpanElement>('#demo-word .after')!;
@@ -459,6 +460,9 @@ function bootstrapLanding(): void {
       beforeEl.textContent = parts.before;
       pivotEl.textContent = parts.pivot;
       afterEl.textContent = parts.after;
+      const boxW = demoWordEl.clientWidth || Math.min(window.innerWidth - 52, 460);
+      const basePx = window.innerWidth <= 640 ? 30 : 38;
+      demoWordEl.style.setProperty('--word-scale', String(computeFitWordScale(parts, boxW, basePx)));
     };
 
     const tick = () => {

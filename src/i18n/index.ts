@@ -59,6 +59,8 @@ export interface Translations {
   runSpeedTest: string;
   retakeSpeedTest: string;
   resetSpeed: string;
+  resetSection: string;
+  resetValueTo: string;
   resetAllDefaults: string;
   settingsResetToast: string;
   presetLabels: Record<SpeedPresetId, string>;
@@ -206,6 +208,8 @@ const RU: Translations = {
   runSpeedTest: 'Подобрать скорость тестом',
   retakeSpeedTest: 'Перепройти тест скорости',
   resetSpeed: 'Сбросить темп',
+  resetSection: 'По умолчанию',
+  resetValueTo: 'Сбросить до',
   resetAllDefaults: 'Сбросить все настройки',
   settingsResetToast: 'Настройки сброшены по умолчанию',
   presetLabels: {
@@ -373,6 +377,8 @@ const EN: Translations = {
   runSpeedTest: 'Find my speed (test)',
   retakeSpeedTest: 'Retake speed test',
   resetSpeed: 'Reset pace',
+  resetSection: 'Reset',
+  resetValueTo: 'Reset to',
   resetAllDefaults: 'Reset all to defaults',
   settingsResetToast: 'Settings restored to defaults',
   presetLabels: {

@@ -2,7 +2,12 @@ import { APP_VERSION, getLandingPageUrl, resolveGithubRepoUrl } from '../config/
 import { DEFAULT_BASE_WPM, getActivePresetId, getSpeedPresets, MAX_WPM, MIN_WPM } from '../core/presets';
 import type { BeatMode, FontId, Language, ReaderSettings, ThemeId } from '../core/types';
 import type { Translations } from '../i18n';
-import { ORP_COLOR_PRESETS } from '../storage/settings';
+import {
+  DEFAULT_BEAT_VOLUME,
+  DEFAULT_FONT_SIZE,
+  DEFAULT_ORP_COLOR,
+  ORP_COLOR_PRESETS,
+} from '../storage/settings';
 import { attachLightDismissFallback } from './dialogs';
 import { ICONS } from './icons';
 
@@ -46,7 +51,35 @@ export function createSettingsModal(callbacks: {
   body.className = 'sheet-body';
   dialog.append(header, body);
 
+  let isDraggingRange = false;
+  let deferredRefresh: { settings: ReaderSettings; t: Translations } | null = null;
+
+  body.addEventListener('pointerdown', (e) => {
+    if ((e.target as HTMLElement)?.classList.contains('rx-range')) {
+      isDraggingRange = true;
+    }
+  });
+
+  const endRangeDrag = () => {
+    if (!isDraggingRange) return;
+    isDraggingRange = false;
+    if (deferredRefresh && dialog.open) {
+      const next = deferredRefresh;
+      deferredRefresh = null;
+      render(next.settings, next.t);
+    }
+  };
+
+  window.addEventListener('pointerup', endRangeDrag);
+  window.addEventListener('pointercancel', endRangeDrag);
+  body.addEventListener('change', (e) => {
+    if ((e.target as HTMLElement)?.classList.contains('rx-range')) {
+      endRangeDrag();
+    }
+  });
+
   function render(settings: ReaderSettings, t: Translations): void {
+    const prevScrollTop = body.scrollTop;
     titleEl.textContent = t.settingsTitle;
     closeBtn.setAttribute('aria-label', t.close);
     body.innerHTML = '';
@@ -154,7 +187,17 @@ export function createSettingsModal(callbacks: {
     // 2. Rhythm
     const rhythmBlock = document.createElement('section');
     rhythmBlock.className = 'settings-block';
-    rhythmBlock.innerHTML = `<div class="settings-block-head"><h2 class="settings-section-title">${t.sectionRhythm}</h2></div>`;
+    const rhythmHead = document.createElement('div');
+    rhythmHead.className = 'settings-block-head';
+    rhythmHead.innerHTML = `<h2 class="settings-section-title">${t.sectionRhythm}</h2>`;
+    if (settings.chunkSize !== 1 || !settings.smartPauses || !settings.rampUp) {
+      rhythmHead.append(
+        createSectionResetButton(t.resetSection, () =>
+          callbacks.onChange({ chunkSize: 1, smartPauses: true, rampUp: true }),
+        ),
+      );
+    }
+    rhythmBlock.append(rhythmHead);
     const rhythmGroup = document.createElement('div');
     rhythmGroup.className = 'settings-group';
 
@@ -204,7 +247,22 @@ export function createSettingsModal(callbacks: {
     beatBlock.className = 'settings-block';
     const beatHead = document.createElement('div');
     beatHead.className = 'settings-block-head';
-    beatHead.innerHTML = `<h2 class="settings-section-title">${t.sectionBeat}</h2><span class="badge">${t.optionalBadge}</span>`;
+    beatHead.innerHTML = `<h2 class="settings-section-title">${t.sectionBeat}</h2>`;
+    const beatHeadRight = document.createElement('div');
+    beatHeadRight.className = 'value-with-reset';
+    if (settings.beatMode !== 'off' || Math.abs(settings.beatVolume - DEFAULT_BEAT_VOLUME) > 0.01) {
+      beatHeadRight.append(
+        createSectionResetButton(t.resetSection, () => {
+          callbacks.onChange({ beatMode: 'off', beatVolume: DEFAULT_BEAT_VOLUME });
+          callbacks.onPreviewBeat('off');
+        }),
+      );
+    }
+    const optBadge = document.createElement('span');
+    optBadge.className = 'badge';
+    optBadge.textContent = t.optionalBadge;
+    beatHeadRight.append(optBadge);
+    beatHead.append(beatHeadRight);
     const beatGroup = document.createElement('div');
     beatGroup.className = 'settings-group';
 
@@ -260,10 +318,22 @@ export function createSettingsModal(callbacks: {
       volLabel.className = 'setting-label';
       volLabel.htmlFor = 'setting-beat-volume';
       volLabel.textContent = t.beatVolumeLabel;
+
+      const defaultVolPct = Math.round(DEFAULT_BEAT_VOLUME * 100);
+      const volPct = Math.round(settings.beatVolume * 100);
+      const volRight = document.createElement('div');
+      volRight.className = 'value-with-reset';
       const volVal = document.createElement('span');
       volVal.className = 'setting-mono-val';
-      volVal.textContent = `${Math.round(settings.beatVolume * 100)}%`;
-      volTop.append(volLabel, volVal);
+      volVal.textContent = `${volPct}%`;
+      const volResetBtn = createInlineResetButton(
+        `${defaultVolPct}%`,
+        `${t.resetValueTo} ${defaultVolPct}%`,
+        volPct === defaultVolPct,
+        () => callbacks.onChange({ beatVolume: DEFAULT_BEAT_VOLUME }),
+      );
+      volRight.append(volResetBtn, volVal);
+      volTop.append(volLabel, volRight);
 
       const volRange = document.createElement('input');
       volRange.id = 'setting-beat-volume';
@@ -272,12 +342,12 @@ export function createSettingsModal(callbacks: {
       volRange.min = '5';
       volRange.max = '100';
       volRange.step = '5';
-      const volPct = Math.round(settings.beatVolume * 100);
       volRange.value = String(volPct);
       setRangeFill(volRange, volPct, 5, 100);
       volRange.addEventListener('input', () => {
         const pct = Number(volRange.value);
         volVal.textContent = `${pct}%`;
+        volResetBtn.hidden = pct === defaultVolPct;
         setRangeFill(volRange, pct, 5, 100);
         callbacks.onChange({ beatVolume: pct / 100 });
       });
@@ -298,7 +368,27 @@ export function createSettingsModal(callbacks: {
     // 4. Appearance
     const lookBlock = document.createElement('section');
     lookBlock.className = 'settings-block';
-    lookBlock.innerHTML = `<div class="settings-block-head"><h2 class="settings-section-title">${t.sectionAppearance}</h2></div>`;
+    const lookHead = document.createElement('div');
+    lookHead.className = 'settings-block-head';
+    lookHead.innerHTML = `<h2 class="settings-section-title">${t.sectionAppearance}</h2>`;
+    const isLookModified =
+      settings.theme !== 'dark' ||
+      settings.font !== 'sans' ||
+      settings.fontSize !== DEFAULT_FONT_SIZE ||
+      settings.orpColor.toLowerCase() !== DEFAULT_ORP_COLOR;
+    if (isLookModified) {
+      lookHead.append(
+        createSectionResetButton(t.resetSection, () =>
+          callbacks.onChange({
+            theme: 'dark',
+            font: 'sans',
+            fontSize: DEFAULT_FONT_SIZE,
+            orpColor: DEFAULT_ORP_COLOR,
+          }),
+        ),
+      );
+    }
+    lookBlock.append(lookHead);
     const lookGroup = document.createElement('div');
     lookGroup.className = 'settings-group';
 
@@ -359,10 +449,20 @@ export function createSettingsModal(callbacks: {
     sizeLabel.className = 'setting-label';
     sizeLabel.htmlFor = 'setting-font-size';
     sizeLabel.textContent = t.fontSizeLabel;
+
+    const sizeRight = document.createElement('div');
+    sizeRight.className = 'value-with-reset';
     const sizeVal = document.createElement('span');
     sizeVal.className = 'setting-mono-val';
     sizeVal.textContent = `${settings.fontSize}px`;
-    sizeTop.append(sizeLabel, sizeVal);
+    const sizeResetBtn = createInlineResetButton(
+      `${DEFAULT_FONT_SIZE}px`,
+      `${t.resetValueTo} ${DEFAULT_FONT_SIZE}px`,
+      settings.fontSize === DEFAULT_FONT_SIZE,
+      () => callbacks.onChange({ fontSize: DEFAULT_FONT_SIZE }),
+    );
+    sizeRight.append(sizeResetBtn, sizeVal);
+    sizeTop.append(sizeLabel, sizeRight);
 
     const sizeRange = document.createElement('input');
     sizeRange.id = 'setting-font-size';
@@ -376,6 +476,7 @@ export function createSettingsModal(callbacks: {
     sizeRange.addEventListener('input', () => {
       const fontSize = Number(sizeRange.value);
       sizeVal.textContent = `${fontSize}px`;
+      sizeResetBtn.hidden = fontSize === DEFAULT_FONT_SIZE;
       setRangeFill(sizeRange, fontSize, 28, 96);
       callbacks.onChange({ fontSize });
     });
@@ -407,10 +508,20 @@ export function createSettingsModal(callbacks: {
     lookGroup.append(themeCell, fontCell, colorCell);
     lookBlock.append(lookGroup);
 
-    // 4. Focus stage & language
+    // 5. Focus stage & language
     const stageBlock = document.createElement('section');
     stageBlock.className = 'settings-block';
-    stageBlock.innerHTML = `<div class="settings-block-head"><h2 class="settings-section-title">${t.sectionReading}</h2></div>`;
+    const stageHead = document.createElement('div');
+    stageHead.className = 'settings-block-head';
+    stageHead.innerHTML = `<h2 class="settings-section-title">${t.sectionReading}</h2>`;
+    if (!settings.showReticle || settings.showContext) {
+      stageHead.append(
+        createSectionResetButton(t.resetSection, () =>
+          callbacks.onChange({ showReticle: true, showContext: false }),
+        ),
+      );
+    }
+    stageBlock.append(stageHead);
     const stageGroup = document.createElement('div');
     stageGroup.className = 'settings-group';
 
@@ -422,8 +533,7 @@ export function createSettingsModal(callbacks: {
     langLabel.className = 'setting-label';
     langLabel.textContent = t.languageLabel;
     const langSeg = document.createElement('div');
-    langSeg.className = 'segmented';
-    langSeg.style.width = '164px';
+    langSeg.className = 'segmented lang-segmented';
     const langs: Array<{ id: Language; label: string }> = [
       { id: 'ru', label: 'Русский' },
       { id: 'en', label: 'English' },
@@ -578,16 +688,25 @@ export function createSettingsModal(callbacks: {
     footer.append(resetAllBtn, metaSpan);
 
     body.append(speedBlock, rhythmBlock, beatBlock, lookBlock, stageBlock, shortcutsBlock, aboutBlock, footer);
+    body.scrollTop = prevScrollTop;
   }
 
   return {
     dialog,
     open(settings, t) {
+      isDraggingRange = false;
+      deferredRefresh = null;
       render(settings, t);
+      body.scrollTop = 0;
       if (!dialog.open) dialog.showModal();
     },
     refresh(settings, t) {
-      if (dialog.open) render(settings, t);
+      if (!dialog.open) return;
+      if (isDraggingRange) {
+        deferredRefresh = { settings, t };
+        return;
+      }
+      render(settings, t);
     },
     close() {
       if (dialog.open) dialog.close();
@@ -633,4 +752,29 @@ function createSwitchCell(
   row.append(group, input);
   cell.append(row);
   return cell;
+}
+
+function createSectionResetButton(label: string, onClick: () => void): HTMLButtonElement {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'text-action-btn';
+  btn.textContent = label;
+  btn.addEventListener('click', onClick);
+  return btn;
+}
+
+function createInlineResetButton(
+  defaultText: string,
+  ariaLabel: string,
+  isAtDefault: boolean,
+  onClick: () => void,
+): HTMLButtonElement {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'inline-reset-btn';
+  btn.hidden = isAtDefault;
+  btn.setAttribute('aria-label', ariaLabel);
+  btn.innerHTML = `${ICONS.reset}<span>${defaultText}</span>`;
+  btn.addEventListener('click', onClick);
+  return btn;
 }

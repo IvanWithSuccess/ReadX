@@ -104,7 +104,7 @@ async function bootstrap(): Promise<void> {
 
   const libraryBtn = document.createElement('button');
   libraryBtn.type = 'button';
-  libraryBtn.className = 'icon-btn';
+  libraryBtn.className = 'icon-btn desktop-only-btn';
   libraryBtn.innerHTML = ICONS.library;
 
   const tocBtn = document.createElement('button');

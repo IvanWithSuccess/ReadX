@@ -1,4 +1,4 @@
-import { splitOrp } from '../core/orp';
+import { computeFitWordScale, splitOrp } from '../core/orp';
 import type { ReaderSettings, Token } from '../core/types';
 import type { Translations } from '../i18n';
 
@@ -130,17 +130,6 @@ export function createStage(options: {
     options.onStageTap();
   });
 
-  function computeWordScale(text: string, fontSize: number): number {
-    const viewportW = typeof window !== 'undefined' ? window.innerWidth : 1024;
-    const len = Array.from(text).length;
-    if (len <= 9) return 1;
-    const maxHalfWidth = Math.max(viewportW * 0.44, 120);
-    const estimatedHalfChars = Math.max(len * 0.68, 6);
-    const estimatedPx = estimatedHalfChars * fontSize * 0.62;
-    if (estimatedPx <= maxHalfWidth) return 1;
-    return Math.max(0.42, Number((maxHalfWidth / estimatedPx).toFixed(3)));
-  }
-
   function renderWord(
     tokens: Token[],
     index: number,
@@ -157,7 +146,13 @@ export function createStage(options: {
     pivotEl.textContent = parts.pivot;
     afterEl.textContent = parts.after;
 
-    const scale = computeWordScale(text, settings.fontSize);
+    const stageWidth =
+      wordDisplay.clientWidth || (typeof window !== 'undefined' ? window.innerWidth - 32 : 860);
+    const effectiveBaseSize =
+      typeof window !== 'undefined' && window.innerWidth <= 640
+        ? Math.min(settings.fontSize, 44)
+        : settings.fontSize;
+    const scale = computeFitWordScale(parts, stageWidth, effectiveBaseSize);
     wordDisplay.style.setProperty('--word-scale', String(scale));
 
     frame.classList.toggle('no-reticle', !settings.showReticle);

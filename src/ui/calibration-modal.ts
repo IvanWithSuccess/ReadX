@@ -1,4 +1,4 @@
-import { splitOrp } from '../core/orp';
+import { computeFitWordScale, splitOrp } from '../core/orp';
 import {
   type CalibrationBreakdown,
   estimateCalibrationBreakdown,
@@ -188,6 +188,9 @@ export function createCalibrationModal(
         beforeEl.textContent = parts.before;
         pivotEl.textContent = parts.pivot;
         afterEl.textContent = parts.after;
+        const boxWidth = wordDisplay.clientWidth || Math.min(window.innerWidth - 48, 560);
+        const basePx = window.innerWidth <= 640 ? 32 : 42;
+        wordDisplay.style.setProperty('--word-scale', String(computeFitWordScale(parts, boxWidth, basePx)));
         liveWpmEl.textContent = `${currentWpm} ${t.wpmUnit}`;
 
         const delay = computeChunkDelayMs(

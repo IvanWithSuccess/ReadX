@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { computeCoreOrpIndex, splitOrp } from '../src/core/orp';
+import { computeCoreOrpIndex, computeFitWordScale, splitOrp } from '../src/core/orp';
 
 describe('ORP calculation', () => {
   it('computes expected core indices across word lengths', () => {
@@ -29,6 +29,15 @@ describe('ORP calculation', () => {
 
   it('handles empty strings safely', () => {
     expect(splitOrp('')).toEqual({ before: '', pivot: '', after: '', fullText: '' });
+  });
+
+  it('scales long words down on narrow mobile viewports while preserving full scale on desktop', () => {
+    const longWord = splitOrp('проговаривания');
+    const mobileScale = computeFitWordScale(longWord, 336, 44);
+    const desktopScale = computeFitWordScale(longWord, 860, 54);
+    expect(mobileScale).toBeLessThan(0.7);
+    expect(mobileScale).toBeGreaterThanOrEqual(0.36);
+    expect(desktopScale).toBe(1);
   });
 });
 

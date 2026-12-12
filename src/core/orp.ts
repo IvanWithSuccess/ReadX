@@ -67,3 +67,29 @@ export function splitOrp(text: string): OrpParts {
   };
 }
 
+/**
+ * Computes a scale factor (<= 1) so the ORP-centered word never clips past
+ * the left or right edge of its container on narrow phone screens.
+ */
+export function computeFitWordScale(
+  parts: OrpParts,
+  containerWidthPx: number,
+  baseFontSizePx: number,
+): number {
+  const beforeLen = Array.from(parts.before).length;
+  const afterLen = Array.from(parts.after).length;
+  const maxSideChars = Math.max(beforeLen, afterLen) + 0.65;
+  if (maxSideChars <= 1 || containerWidthPx <= 0 || baseFontSizePx <= 0) {
+    return 1;
+  }
+
+  // Reserve clean horizontal breathing room on each side of the 50% pivot axis
+  const availableHalfPx = Math.max(containerWidthPx / 2 - 14, 80);
+  const estimatedNeededHalfPx = maxSideChars * baseFontSizePx * 0.66;
+
+  if (estimatedNeededHalfPx <= availableHalfPx) {
+    return 1;
+  }
+  return Math.max(0.36, Number((availableHalfPx / estimatedNeededHalfPx).toFixed(3)));
+}
+

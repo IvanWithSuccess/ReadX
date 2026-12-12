@@ -1064,6 +1064,44 @@ dialog.cal-dialog::backdrop {
   background: var(--bg-surface);
 }
 
+.value-with-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.inline-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border);
+  background: var(--bg-sheet);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  transition: color 120ms ease, border-color 120ms ease, background-color 120ms ease;
+}
+
+.inline-reset-btn:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+  background: var(--bg-surface);
+}
+
+.inline-reset-btn svg {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+}
+
+.inline-reset-btn[hidden] {
+  display: none;
+}
+
 /* =========================================================================
    Settings Inspector Groups & Controls
    ========================================================================= */
@@ -1800,11 +1838,16 @@ dialog.cal-dialog[open] {
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: baseline;
   font-family: var(--reader-font);
-  font-size: clamp(30px, 6vw, 46px);
+  font-size: calc(clamp(28px, 6vw, 42px) * var(--word-scale, 1));
   font-weight: 500;
   line-height: 1.2;
   min-height: 1.3em;
   font-variant-ligatures: none;
+}
+
+.lang-segmented {
+  width: min(164px, 100%);
+  flex-shrink: 0;
 }
 
 .cal-reticle-bar {
@@ -1883,51 +1926,161 @@ dialog.cal-dialog[open] {
 }
 
 /* =========================================================================
-   Mobile Refinements — Sleek Bottom Sheets & Touch Ergonomics
+   Mobile Refinements — Native-Grade Touch Ergonomics & Bottom Sheets
    ========================================================================= */
 
+@media (pointer: coarse) {
+  .rx-range {
+    height: 32px;
+  }
+
+  .rx-range::-webkit-slider-thumb {
+    width: 20px;
+    height: 20px;
+    margin-top: -8.5px;
+  }
+
+  .rx-range::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+  }
+
+  .icon-btn,
+  .step-btn {
+    min-width: 42px;
+    height: 42px;
+  }
+
+  .wpm-step-btn {
+    width: 36px;
+    height: 36px;
+  }
+}
+
 @media (max-width: 640px) {
+  .desktop-only-btn {
+    display: none;
+  }
+
   .top-bar {
-    padding: 10px 12px;
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .book-trigger {
+    flex: 1;
+    max-width: none;
+    padding: 4px 6px 4px 4px;
+    gap: 8px;
+  }
+
+  .top-actions {
+    gap: 2px;
+  }
+
+  .stage {
+    padding: 0 12px;
+  }
+
+  .reticle-frame {
+    padding: 16px 0;
+  }
+
+  .reticle-line-top {
+    margin-bottom: 16px;
+  }
+
+  .reticle-line-bottom {
+    margin-top: 16px;
+  }
+
+  .word-display {
+    font-size: calc(min(var(--reader-font-size), 44px) * var(--word-scale, 1));
+  }
+
+  .stage-whisper {
+    bottom: 8px;
+    font-size: 11px;
+    white-space: normal;
+    line-height: 1.35;
+    width: calc(100% - 24px);
+  }
+
+  .context-strip {
+    bottom: calc(50% - 86px);
+    font-size: 12px;
   }
 
   .bottom-dock {
-    padding: 8px 14px 16px;
-    gap: 10px;
+    padding: 6px 14px calc(14px + env(safe-area-inset-bottom, 0px));
+    gap: 8px;
   }
 
   .controls-row {
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
   }
 
   .transport-group {
     width: 100%;
-    justify-content: center;
-    gap: 6px;
+    justify-content: space-between;
+    max-width: 320px;
+    margin: 0 auto;
+    gap: 4px;
+  }
+
+  .play-btn {
+    width: 50px;
+    height: 50px;
   }
 
   .dock-right-group {
     width: 100%;
-    justify-content: center;
+    max-width: 320px;
+    margin: 0 auto;
+    justify-content: space-between;
+  }
+
+  /* Single clean horizontal swipeable strip instead of 3 wrapped rows */
+  .quick-presets-row {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    gap: 6px;
+    padding-bottom: 2px;
+  }
+
+  .quick-presets-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .quick-preset-chip {
+    flex-shrink: 0;
+    padding: 6px 11px;
+    font-size: 12px;
   }
 
   .install-pill span {
     display: none;
   }
 
+  /* Flush bottom sheets on iOS & Android */
   dialog.sheet-dialog,
   dialog.sheet-dialog.sheet-right,
   dialog.sheet-dialog.sheet-left {
+    position: fixed;
+    inset: auto 0 0 0;
     width: 100%;
     max-width: 100%;
     height: auto;
-    max-height: 88dvh;
-    margin: auto 0 0 0;
+    max-height: 86dvh;
+    margin: 0;
     border-inline: 0;
     border-top: 1px solid var(--border-strong);
-    border-radius: 16px 16px 0 0;
-    box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.45);
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -14px 44px rgba(0, 0, 0, 0.5);
     transform: translateY(28px);
   }
 
@@ -1944,7 +2097,92 @@ dialog.cal-dialog[open] {
   }
 
   .sheet-header {
-    padding-top: 14px;
+    position: relative;
+    padding: 18px 16px 12px;
+  }
+
+  .sheet-header::before {
+    content: "";
+    position: absolute;
+    top: 7px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 34px;
+    height: 4px;
+    border-radius: 99px;
+    background: var(--border-strong);
+  }
+
+  .sheet-tabs {
+    padding: 0 16px;
+  }
+
+  .sheet-body {
+    padding: 16px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+    gap: 16px;
+  }
+
+  /* Prevent iOS Safari auto-zoom on form fields */
+  .text-input,
+  .text-area,
+  .bookmark-note-input {
+    font-size: 16px;
+  }
+
+  dialog.cal-dialog {
+    width: calc(100vw - 20px);
+    max-width: calc(100vw - 20px);
+    max-height: 90dvh;
+    margin: auto;
+    border-radius: var(--radius-lg);
+  }
+
+  .cal-body {
+    padding: 16px 16px 20px;
+    gap: 14px;
+  }
+
+  .cal-stage-box {
+    padding: 20px 10px;
+    gap: 14px;
+  }
+
+  .cal-word-display {
+    font-size: calc(32px * var(--word-scale, 1));
+  }
+
+  .cal-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .cal-actions .primary-btn,
+  .cal-actions .ghost-btn {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .calibration-cta-row {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 420px) {
+  .theme-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .preset-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .setting-row {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .lang-segmented {
+    width: 100%;
   }
 }
 

@@ -4,6 +4,10 @@ import type { BeatMode, Language, ReaderSettings, ThemeId } from '../core/types'
 const SETTINGS_KEY = 'readx.settings.v1';
 const LAST_BOOK_KEY = 'readx.lastBookId.v1';
 
+export const DEFAULT_FONT_SIZE = 54;
+export const DEFAULT_BEAT_VOLUME = 0.35;
+export const DEFAULT_ORP_COLOR = '#ef4444';
+
 export const THEME_META_COLORS: Record<ThemeId, string> = {
   dark: '#0c0d10',
   amoled: '#000000',
@@ -36,12 +40,12 @@ export function getDefaultSettings(language?: Language): ReaderSettings {
     rampUp: true,
     theme: 'dark',
     font: 'sans',
-    fontSize: 54,
-    orpColor: '#ef4444',
+    fontSize: DEFAULT_FONT_SIZE,
+    orpColor: DEFAULT_ORP_COLOR,
     showReticle: true,
     showContext: false,
     beatMode: 'off',
-    beatVolume: 0.35,
+    beatVolume: DEFAULT_BEAT_VOLUME,
     language: language ?? detectBrowserLanguage(),
   };
 }
