@@ -91,8 +91,12 @@ const COPY: Record<Language, LandingCopy> = {
         desc: 'Во время чтения интерфейс исчезает целиком — остаются слово с прицелом, приглушённая подсказка паузы и тонкая полоса прогресса.',
       },
       {
-        title: 'Умный ритм и плавный старт',
-        desc: 'Автоматические микропаузы на запятых, концах предложений, абзацах и длинных словах, плюс мягкий разгон после паузы.',
+        title: 'Умный ритм и калибровка',
+        desc: 'Автоматические микропаузы на запятых, концах предложений и абзацах, плавный разгон и тест подбора 4 персональных режимов скорости.',
+      },
+      {
+        title: 'Фокус-ритм в такт тексту',
+        desc: 'Опциональный аудиоритм (Мягкий пульс, Lo-Fi бит, Метроном, Фокус-фон), синхронизированный 1:1 со сменой каждого слова и темпом чтения.',
       },
       {
         title: 'EPUB, FB2, FB2.ZIP, TXT, Markdown',
@@ -100,15 +104,11 @@ const COPY: Record<Language, LandingCopy> = {
       },
       {
         title: 'Закладки к паузам',
-        desc: 'Нажмите B или иконку закладки на паузе — ReadX сохранит точное место, окружающий контекст и позволит добавить заметку.',
+        desc: 'Нажмите B или иконку закладки на паузе — ReadX сохранит точное место, окружающий контекст, метку на шкале и позволит добавить заметку.',
       },
       {
-        title: '4 темы и типографика',
-        desc: 'Тёмная, чистый AMOLED для OLED-экранов, Светлая и Сепия. Настройка шрифта (Гротеск / Антиква / Моно), размера и акцента.',
-      },
-      {
-        title: 'Автообновление без потерь',
-        desc: 'Новые релизы устанавливаются автоматически при следующем открытии или паузе, бережно сохраняя библиотеку, настройки и прогресс.',
+        title: 'Темы и автообновление без потерь',
+        desc: 'Тёмная, чистый AMOLED, Светлая и Сепия с настройкой шрифта. Свежие релизы устанавливаются автоматически с сохранением книг и прогресса.',
       },
     ],
     installKicker: 'PWA на телефоне и ПК',
@@ -180,8 +180,12 @@ const COPY: Record<Language, LandingCopy> = {
         desc: 'Controls fade away during playback, leaving only the focal word, subtle pause whisper, and a hairline edge progress bar.',
       },
       {
-        title: 'Adaptive rhythm & gentle ramp-up',
-        desc: 'Automatic micro-pauses on punctuation, paragraph breaks, and longer words, plus a smooth warm-up after every pause.',
+        title: 'Adaptive rhythm & calibration',
+        desc: 'Automatic micro-pauses on punctuation and paragraphs, gentle warm-up, and a speed test that builds 4 personal pace presets.',
+      },
+      {
+        title: 'Word-locked focus beat',
+        desc: 'Optional built-in audio rhythms (Soft pulse, Lo-Fi beat, Cadence tap, Focus drone) synced 1:1 with each word transition to hold concentration.',
       },
       {
         title: 'EPUB, FB2, FB2.ZIP, TXT, Markdown',
@@ -192,12 +196,8 @@ const COPY: Record<Language, LandingCopy> = {
         desc: 'Press B or tap Bookmark on any pause to capture the exact word, surrounding excerpt, scrubber tick, and an optional note.',
       },
       {
-        title: '4 themes & typography',
-        desc: 'Dark, pure AMOLED, Light, and Sepia themes with customizable typeface (Sans / Serif / Mono), size, and reticle accent.',
-      },
-      {
-        title: 'Seamless automatic updates',
-        desc: 'Fresh releases install automatically when idle without ever losing your saved books, settings, or reading progress.',
+        title: '4 themes & seamless updates',
+        desc: 'Dark, pure AMOLED, Light, and Sepia with custom typography. Fresh releases install automatically without losing books or progress.',
       },
     ],
     installKicker: 'Installable PWA',

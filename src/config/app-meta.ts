@@ -1,7 +1,7 @@
 export const APP_VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '1.0.0';
 export const BUILD_TIME = typeof __BUILD_TIME__ !== 'undefined' ? __BUILD_TIME__ : '';
 
-const FALLBACK_GITHUB_URL = 'https://github.com/readx-app/ReadX';
+const FALLBACK_GITHUB_URL = 'https://github.com/IvanWithSuccess/ReadX';
 
 /**
  * Resolves the GitHub repository URL automatically:
