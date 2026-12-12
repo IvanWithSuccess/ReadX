@@ -1,0 +1,25 @@
+{
+  "name": "readx",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Free open-source RSVP speed-reading PWA with focal ORP reticle, offline library, and EPUB/FB2/TXT/Markdown support.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "fflate": "^0.8.2"
+  },
+  "devDependencies": {
+    "happy-dom": "^17.4.4",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.2",
+    "vite-plugin-pwa": "^0.21.1",
+    "vitest": "^3.0.9"
+  }
+}
+
