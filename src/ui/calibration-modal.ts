@@ -13,7 +13,7 @@ import { ICONS } from './icons';
 
 export interface CalibrationModalController {
   dialog: HTMLDialogElement;
-  open: (lang: Language, t: Translations) => void;
+  open: (lang: Language, t: Translations, isFirstLaunch?: boolean) => void;
   close: () => void;
 }
 
@@ -25,6 +25,7 @@ const MAX_TEST_WPM = 720;
 
 export function createCalibrationModal(
   onApply: (calibratedBaseWpm: number) => void,
+  onDismiss?: () => void,
 ): CalibrationModalController {
   const dialog = document.createElement('dialog');
   dialog.className = 'cal-dialog';
@@ -50,6 +51,7 @@ export function createCalibrationModal(
   let phase: 'intro' | 'running' | 'result' = 'intro';
   let currentLang: Language = 'ru';
   let currentT: Translations | null = null;
+  let firstLaunchMode = false;
   let tokens: Token[] = [];
   let tokenIndex = 0;
   let currentWpm = START_WPM;
@@ -104,9 +106,19 @@ export function createCalibrationModal(
 
       const actions = document.createElement('div');
       actions.className = 'cal-actions';
-      const spacer = document.createElement('span');
-      spacer.className = 'setting-hint';
-      spacer.textContent = `${START_WPM} → ${MAX_TEST_WPM} ${t.wpmUnit} · +${STEP_WPM}`;
+      if (firstLaunchMode) {
+        const skipBtn = document.createElement('button');
+        skipBtn.type = 'button';
+        skipBtn.className = 'ghost-btn';
+        skipBtn.textContent = t.calSkipBtn;
+        skipBtn.addEventListener('click', () => dialog.close());
+        actions.append(skipBtn);
+      } else {
+        const spacer = document.createElement('span');
+        spacer.className = 'setting-hint';
+        spacer.textContent = `${START_WPM} → ${MAX_TEST_WPM} ${t.wpmUnit} · +${STEP_WPM}`;
+        actions.append(spacer);
+      }
 
       const startBtn = document.createElement('button');
       startBtn.type = 'button';
@@ -115,7 +127,7 @@ export function createCalibrationModal(
       startBtn.autofocus = true;
       startBtn.addEventListener('click', startRun);
 
-      actions.append(spacer, startBtn);
+      actions.append(startBtn);
       body.append(lead, desc, previewBox, actions);
       return;
     }
@@ -336,14 +348,16 @@ export function createCalibrationModal(
   dialog.addEventListener('close', () => {
     stopTimer();
     phase = 'intro';
+    onDismiss?.();
   });
 
   return {
     dialog,
-    open(lang, t) {
+    open(lang, t, isFirstLaunch = false) {
       stopTimer();
       currentLang = lang;
       currentT = t;
+      firstLaunchMode = isFirstLaunch;
       phase = 'intro';
       render();
       if (!dialog.open) dialog.showModal();

@@ -41,6 +41,8 @@ export interface Translations {
   noBookmarks: string;
   addBookmark: string;
   removeBookmark: string;
+  bookmarkLabel: string;
+  bookmarkedLabel: string;
   bookmarkSaved: string;
   bookmarkRemoved: string;
   bookmarkNotePlaceholder: string;
@@ -150,6 +152,7 @@ export interface Translations {
   calIntroLead: string;
   calIntroDesc: string;
   calStartBtn: string;
+  calSkipBtn: string;
   calStopBtn: string;
   calSlowerBtn: string;
   calRunningHint: string;
@@ -202,6 +205,8 @@ const RU: Translations = {
   noBookmarks: 'Закладок пока нет. Поставьте чтение на паузу и нажмите иконку закладки или клавишу B.',
   addBookmark: 'Сохранить закладку',
   removeBookmark: 'Убрать закладку',
+  bookmarkLabel: 'Закладка',
+  bookmarkedLabel: 'Сохранена',
   bookmarkSaved: 'Закладка сохранена',
   bookmarkRemoved: 'Закладка удалена',
   bookmarkNotePlaceholder: 'Короткая заметка…',
@@ -343,6 +348,7 @@ const RU: Translations = {
   calIntroDesc:
     'Текст начнётся спокойно (180 сл/мин) и будет плавно ускоряться на +15 сл/мин каждые ~4 секунды. Нажмите «Стоп», когда смысл начнёт теряться — мы автоматически учтём запас на реакцию и откат до комфортного ритма.',
   calStartBtn: 'Начать тест',
+  calSkipBtn: 'Пропустить',
   calStopBtn: 'Стоп — теряю смысл',
   calSlowerBtn: 'Чуть тише',
   calRunningHint: 'Пробел — остановить, когда станет некомфортно',
@@ -395,6 +401,8 @@ const EN: Translations = {
   noBookmarks: 'No bookmarks yet. Pause reading and tap the bookmark button or press B.',
   addBookmark: 'Add bookmark',
   removeBookmark: 'Remove bookmark',
+  bookmarkLabel: 'Bookmark',
+  bookmarkedLabel: 'Saved',
   bookmarkSaved: 'Bookmark saved',
   bookmarkRemoved: 'Bookmark removed',
   bookmarkNotePlaceholder: 'Short note…',
@@ -536,6 +544,7 @@ const EN: Translations = {
   calIntroDesc:
     'Words start calmly at 180 WPM and gently step up by +15 WPM every ~4 seconds. Hit Stop once comprehension slips — we automatically roll back for reaction overshoot to find your sustainable comfort pace.',
   calStartBtn: 'Start test',
+  calSkipBtn: 'Skip for now',
   calStopBtn: 'Stop — losing focus',
   calSlowerBtn: 'Ease back',
   calRunningHint: 'Press Space once the pace feels too fast',

@@ -181,15 +181,9 @@ export function createStage(options: {
       whisperEl.hidden = true;
     } else {
       finishedBanner.hidden = true;
-      whisperEl.hidden = false;
       const touch = isCoarsePointer();
-      whisperEl.classList.toggle('is-playing-hint', isPlaying);
-      whisperEl.classList.toggle('is-paused-hint', !isPlaying);
-      if (isPlaying) {
-        whisperEl.textContent = touch ? t.playingWhisperTouch : t.playingWhisperDesktop;
-      } else {
-        whisperEl.textContent = touch ? t.pausedWhisperTouch : t.pausedWhisperDesktop;
-      }
+      whisperEl.hidden = !isPlaying;
+      whisperEl.textContent = touch ? t.playingWhisperTouch : t.playingWhisperDesktop;
     }
   }
 

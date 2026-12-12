@@ -3,6 +3,7 @@ import type { BeatMode, Language, ReaderSettings, ThemeId } from '../core/types'
 
 const SETTINGS_KEY = 'readx.settings.v1';
 const LAST_BOOK_KEY = 'readx.lastBookId.v1';
+const CALIBRATION_SEEN_KEY = 'readx.calibrationSeen.v1';
 
 export const DEFAULT_FONT_SIZE = 54;
 export const DEFAULT_BEAT_VOLUME = 0.35;
@@ -123,6 +124,22 @@ export function setLastBookId(id: string | null): void {
     } else {
       localStorage.removeItem(LAST_BOOK_KEY);
     }
+  } catch {
+    // Ignore
+  }
+}
+
+export function hasSeenCalibrationPrompt(): boolean {
+  try {
+    return localStorage.getItem(CALIBRATION_SEEN_KEY) === '1';
+  } catch {
+    return true;
+  }
+}
+
+export function markCalibrationPromptSeen(): void {
+  try {
+    localStorage.setItem(CALIBRATION_SEEN_KEY, '1');
   } catch {
     // Ignore
   }

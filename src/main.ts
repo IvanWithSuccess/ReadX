@@ -29,7 +29,9 @@ import {
   applySettingsToDocument,
   getDefaultSettings,
   getLastBookId,
+  hasSeenCalibrationPrompt,
   loadSettings,
+  markCalibrationPromptSeen,
   saveSettings,
   setLastBookId,
 } from './storage/settings';
@@ -154,6 +156,9 @@ async function bootstrap(): Promise<void> {
   const bottomDock = document.createElement('footer');
   bottomDock.className = 'bottom-dock';
 
+  const dockWhisperEl = document.createElement('div');
+  dockWhisperEl.className = 'dock-whisper';
+
   const scrubberGroup = document.createElement('div');
   scrubberGroup.className = 'scrubber-group';
 
@@ -224,14 +229,13 @@ async function bootstrap(): Promise<void> {
 
   transportGroup.append(prevSentenceBtn, rewindBtn, playBtn, forwardBtn, nextSentenceBtn);
 
-  const dockRightGroup = document.createElement('div');
-  dockRightGroup.className = 'dock-right-group';
+  // Unified symmetrical instrument row: [Bookmark pill] ... [WPM stepper]
+  const instrumentRow = document.createElement('div');
+  instrumentRow.className = 'instrument-row';
 
-  // Bookmark current pause button
   const bookmarkBtn = document.createElement('button');
   bookmarkBtn.type = 'button';
-  bookmarkBtn.className = 'step-btn';
-  bookmarkBtn.innerHTML = ICONS.bookmark;
+  bookmarkBtn.className = 'bookmark-pill';
   bookmarkBtn.addEventListener('click', () => void toggleBookmarkAtCurrentPosition());
 
   const wpmPill = document.createElement('div');
@@ -255,14 +259,14 @@ async function bootstrap(): Promise<void> {
   fasterBtn.addEventListener('click', () => adjustWpm(25));
 
   wpmPill.append(slowerBtn, wpmReadoutBtn, fasterBtn);
-  dockRightGroup.append(bookmarkBtn, wpmPill);
-  controlsRow.append(transportGroup, dockRightGroup);
+  instrumentRow.append(bookmarkBtn, wpmPill);
+  controlsRow.append(transportGroup, instrumentRow);
 
-  // Quick personalized speed preset chips
+  // Clean 4-column segmented speed preset bar (no awkward 5th chip)
   const quickPresetsRow = document.createElement('div');
-  quickPresetsRow.className = 'quick-presets-row';
+  quickPresetsRow.className = 'preset-strip';
 
-  bottomDock.append(scrubberGroup, controlsRow, quickPresetsRow);
+  bottomDock.append(dockWhisperEl, scrubberGroup, controlsRow, quickPresetsRow);
 
   // Hairline edge progress bar
   const edgeProgress = document.createElement('div');
@@ -299,10 +303,16 @@ async function bootstrap(): Promise<void> {
     onUpdateBookmarkNote: (bookmarkId, note) => void handleUpdateBookmarkNote(bookmarkId, note),
   });
 
-  const calibrationModal = createCalibrationModal((calibratedBaseWpm) => {
-    applySettingsPatch({ calibratedBaseWpm, wpm: calibratedBaseWpm });
-    showToast(`${t().calAppliedToast} (${calibratedBaseWpm} ${t().wpmUnit})`);
-  });
+  const calibrationModal = createCalibrationModal(
+    (calibratedBaseWpm) => {
+      markCalibrationPromptSeen();
+      applySettingsPatch({ calibratedBaseWpm, wpm: calibratedBaseWpm });
+      showToast(`${t().calAppliedToast} (${calibratedBaseWpm} ${t().wpmUnit})`);
+    },
+    () => {
+      markCalibrationPromptSeen();
+    },
+  );
 
   const updater = initAutoUpdater({
     isBusy: () => engine.getIsPlaying(),
@@ -387,21 +397,11 @@ async function bootstrap(): Promise<void> {
     for (const preset of presets) {
       const chip = document.createElement('button');
       chip.type = 'button';
-      chip.className = 'quick-preset-chip';
+      chip.className = 'preset-strip-btn';
       chip.setAttribute('aria-pressed', String(activePreset === preset.id));
-      chip.innerHTML = `<span>${tr.presetLabels[preset.id]}</span><span class="chip-wpm">${preset.wpm}</span>`;
+      chip.innerHTML = `<span class="preset-strip-name">${tr.presetLabels[preset.id]}</span><span class="preset-strip-wpm">${preset.wpm}</span>`;
       chip.addEventListener('click', () => applySettingsPatch({ wpm: preset.wpm }));
       quickPresetsRow.append(chip);
-    }
-
-    // Offer 1-click Calibration chip right on the bar until calibrated
-    if (!settings.calibratedBaseWpm) {
-      const calChip = document.createElement('button');
-      calChip.type = 'button';
-      calChip.className = 'quick-preset-chip';
-      calChip.textContent = tr.runSpeedTest;
-      calChip.addEventListener('click', openCalibration);
-      quickPresetsRow.append(calChip);
     }
   }
 
@@ -428,7 +428,7 @@ async function bootstrap(): Promise<void> {
     const tr = t();
     const existing = findBookmarkNear(wordIndex);
     bookmarkBtn.classList.toggle('is-bookmarked', Boolean(existing));
-    bookmarkBtn.innerHTML = existing ? ICONS.bookmarkFilled : ICONS.bookmark;
+    bookmarkBtn.innerHTML = `${existing ? ICONS.bookmarkFilled : ICONS.bookmark}<span>${existing ? tr.bookmarkedLabel : tr.bookmarkLabel}</span>`;
     bookmarkBtn.setAttribute('aria-label', existing ? tr.removeBookmark : tr.addBookmark);
     bookmarkBtn.setAttribute('aria-pressed', String(Boolean(existing)));
   }
@@ -453,6 +453,8 @@ async function bootstrap(): Promise<void> {
     fasterBtn.setAttribute('aria-label', tr.faster);
     scrubberInput.setAttribute('aria-label', tr.progressRemaining);
     dropOverlayCard.textContent = tr.dropOverlayText;
+    const isTouch = window.matchMedia?.('(pointer: coarse)').matches ?? false;
+    dockWhisperEl.textContent = isTouch ? tr.pausedWhisperTouch : tr.pausedWhisperDesktop;
     wpmReadoutBtn.innerHTML = `${settings.wpm}<span class="unit">${tr.wpmUnit}</span>`;
     syncBookmarkButtonState(engine.getIndex());
     renderQuickPresets();
@@ -738,9 +740,9 @@ async function bootstrap(): Promise<void> {
     settingsModal.open(settings, t());
   }
 
-  function openCalibration(): void {
+  function openCalibration(isFirstLaunch = false): void {
     engine.pause();
-    calibrationModal.open(settings.language, t());
+    calibrationModal.open(settings.language, t(), isFirstLaunch);
   }
 
   function openInstallGuide(): void {
@@ -1006,6 +1008,13 @@ async function bootstrap(): Promise<void> {
       engine.load(activeBook.tokens, 0);
       renderBookmarkTicks();
     }
+    // First-time onboarding: launch the Speed Calibration dialog once so the user
+  // can immediately tailor their reading presets (with a clean Skip option)
+  if (!hasSeenCalibrationPrompt() && settings.calibratedBaseWpm === null) {
+    requestAnimationFrame(() => {
+      openCalibration(true);
+    });
   }
+}
 
 void bootstrap();
