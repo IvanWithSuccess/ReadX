@@ -27,15 +27,21 @@ import {
 } from './storage/db';
 import {
   applySettingsToDocument,
+  FEEDBACK_PROMPT_WORD_THRESHOLD,
   getDefaultSettings,
   getLastBookId,
   hasSeenCalibrationPrompt,
+  loadFeedbackState,
   loadSettings,
   markCalibrationPromptSeen,
+  markFeedbackDismissed,
+  markFeedbackSubmitted,
+  recordReadWordsForFeedback,
   saveSettings,
   setLastBookId,
 } from './storage/settings';
 import { createCalibrationView } from './ui/calibration-modal';
+import { createFeedbackModal } from './ui/feedback-modal';
 import { ICONS } from './ui/icons';
 import { createInstallModal, isRunningStandalone } from './ui/install-modal';
 import { createLibraryModal } from './ui/library-modal';
@@ -58,6 +64,8 @@ async function bootstrap(): Promise<void> {
     settings.beatMode !== 'off' ? settings.beatMode : 'pulse';
   let activeBook: BookRecord | null = null;
   let lastTickedIndex = -1;
+  let pendingReadWords = 0;
+  let feedbackState = loadFeedbackState();
   let libraryBooks: BookMeta[] = [];
   let deferredInstallPrompt: BeforeInstallPromptEvent | null = null;
   let wakeLockSentinel: WakeLockSentinel | null = null;
@@ -155,6 +163,31 @@ async function bootstrap(): Promise<void> {
   // Bottom Control Dock
   const bottomDock = document.createElement('footer');
   bottomDock.className = 'bottom-dock';
+
+  // Subtle opt-in feedback nudge (only appears on pause after 250+ words read, zero background requests)
+  const feedbackNudge = document.createElement('div');
+  feedbackNudge.className = 'feedback-nudge';
+  feedbackNudge.hidden = true;
+
+  const feedbackNudgeText = document.createElement('span');
+  feedbackNudgeText.className = 'feedback-nudge-text';
+
+  const feedbackNudgeBtn = document.createElement('button');
+  feedbackNudgeBtn.type = 'button';
+  feedbackNudgeBtn.className = 'feedback-nudge-btn';
+  feedbackNudgeBtn.addEventListener('click', () => openFeedback());
+
+  const feedbackNudgeDismiss = document.createElement('button');
+  feedbackNudgeDismiss.type = 'button';
+  feedbackNudgeDismiss.className = 'feedback-nudge-close';
+  feedbackNudgeDismiss.innerHTML = ICONS.close;
+  feedbackNudgeDismiss.addEventListener('click', () => {
+    markFeedbackDismissed();
+    feedbackState = loadFeedbackState();
+    feedbackNudge.hidden = true;
+  });
+
+  feedbackNudge.append(feedbackNudgeText, feedbackNudgeBtn, feedbackNudgeDismiss);
 
   const dockWhisperEl = document.createElement('div');
   dockWhisperEl.className = 'dock-whisper';
@@ -266,7 +299,7 @@ async function bootstrap(): Promise<void> {
   const quickPresetsRow = document.createElement('div');
   quickPresetsRow.className = 'preset-strip';
 
-  bottomDock.append(dockWhisperEl, scrubberGroup, controlsRow, quickPresetsRow);
+  bottomDock.append(feedbackNudge, dockWhisperEl, scrubberGroup, controlsRow, quickPresetsRow);
 
   // Hairline edge progress bar
   const edgeProgress = document.createElement('div');
@@ -341,6 +374,18 @@ async function bootstrap(): Promise<void> {
     return false;
   });
 
+  const feedbackModal = createFeedbackModal({
+    onSubmitted: () => {
+      markFeedbackSubmitted();
+      feedbackState = loadFeedbackState();
+      feedbackNudge.hidden = true;
+      showToast(t().feedbackSentToast);
+    },
+    onCopied: () => {
+      showToast(t().feedbackCopiedToast);
+    },
+  });
+
   const settingsModal = createSettingsModal({
     onChange: (patch) => applySettingsPatch(patch),
     onStartCalibration: () => openCalibration(),
@@ -348,6 +393,7 @@ async function bootstrap(): Promise<void> {
     onCheckUpdates: () => updater.checkNow(),
     onPreviewBeat: (mode) => beatEngine.preview(mode),
     onOpenInstallGuide: () => openInstallGuide(),
+    onOpenFeedback: () => openFeedback(),
   });
 
   settingsModal.dialog.addEventListener('close', () => {
@@ -367,6 +413,7 @@ async function bootstrap(): Promise<void> {
     settingsModal.dialog,
     calibrationView.element,
     installModal.dialog,
+    feedbackModal.dialog,
   );
 
   // =========================================================================
@@ -377,14 +424,28 @@ async function bootstrap(): Promise<void> {
     return getTranslations(settings.language);
   }
 
-  function showToast(message: string, isError = false): void {
+  function hideToast(): void {
+    if (toastTimer) {
+      clearTimeout(toastTimer);
+      toastTimer = null;
+    }
+    toastEl.hidden = true;
+  }
+
+  function showToast(message: string, isError = false, durationMs = 3000): void {
     toastEl.textContent = message;
     toastEl.classList.toggle('is-error', isError);
     toastEl.hidden = false;
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toastEl.hidden = true;
-    }, 3000);
+    if (toastTimer) {
+      clearTimeout(toastTimer);
+      toastTimer = null;
+    }
+    if (durationMs > 0) {
+      toastTimer = setTimeout(() => {
+        toastEl.hidden = true;
+        toastTimer = null;
+      }, durationMs);
+    }
   }
 
   function renderQuickPresets(): void {
@@ -455,6 +516,9 @@ async function bootstrap(): Promise<void> {
     dropOverlayCard.textContent = tr.dropOverlayText;
     const isTouch = window.matchMedia?.('(pointer: coarse)').matches ?? false;
     dockWhisperEl.textContent = isTouch ? tr.pausedWhisperTouch : tr.pausedWhisperDesktop;
+    feedbackNudgeText.textContent = tr.feedbackNudgeText;
+    feedbackNudgeBtn.textContent = tr.feedbackNudgeBtn;
+    feedbackNudgeDismiss.setAttribute('aria-label', tr.close);
     wpmReadoutBtn.innerHTML = `${settings.wpm}<span class="unit">${tr.wpmUnit}</span>`;
     syncBookmarkButtonState(engine.getIndex());
     renderQuickPresets();
@@ -670,15 +734,20 @@ async function bootstrap(): Promise<void> {
     if (list.length === 0) return;
 
     let lastOpenedId: string | null = null;
+    let hadError = false;
     for (const file of list) {
+      showToast(`${t().importingFile} ${file.name}`, false, 0);
       try {
         const parsed = await parseFile(file);
         const saved = await saveBook(parsed);
         lastOpenedId = saved.id;
       } catch (err) {
+        hadError = true;
         const msg = err instanceof Error ? err.message : '';
         if (msg.startsWith('UNSUPPORTED_FORMAT')) {
           showToast(t().errorUnsupported, true);
+        } else if (msg === 'SCANNED_PDF') {
+          showToast(t().errorScannedPdf, true, 4500);
         } else if (msg === 'EMPTY_BOOK') {
           showToast(t().errorEmpty, true);
         } else if (msg === 'DRM_PROTECTED') {
@@ -687,6 +756,10 @@ async function bootstrap(): Promise<void> {
           showToast(t().errorParse, true);
         }
       }
+    }
+
+    if (!hadError) {
+      hideToast();
     }
 
     await refreshLibraryList();
@@ -754,6 +827,30 @@ async function bootstrap(): Promise<void> {
     installModal.open(t(), Boolean(deferredInstallPrompt));
   }
 
+  function openFeedback(): void {
+    engine.pause();
+    feedbackModal.open(
+      {
+        settings,
+        bookFormat: activeBook?.format,
+      },
+      t(),
+    );
+  }
+
+  function syncFeedbackNudge(isPlaying: boolean): void {
+    if (
+      isPlaying ||
+      feedbackState.dismissed ||
+      feedbackState.submitted ||
+      feedbackState.wordsRead < FEEDBACK_PROMPT_WORD_THRESHOLD
+    ) {
+      feedbackNudge.hidden = true;
+      return;
+    }
+    feedbackNudge.hidden = false;
+  }
+
   // =========================================================================
   // Subscribe to RSVP Engine updates
   // =========================================================================
@@ -795,6 +892,9 @@ async function bootstrap(): Promise<void> {
     if (snap.isPlaying) {
       beatEngine.start();
       if (snap.index !== lastTickedIndex) {
+        if (lastTickedIndex >= 0 && snap.index > lastTickedIndex) {
+          pendingReadWords += Math.min(snap.index - lastTickedIndex, settings.chunkSize);
+        }
         lastTickedIndex = snap.index;
         const firstToken = snap.chunk[0];
         if (firstToken) {
@@ -804,6 +904,11 @@ async function bootstrap(): Promise<void> {
     } else {
       lastTickedIndex = -1;
       beatEngine.stop();
+      if (pendingReadWords > 0) {
+        feedbackState = recordReadWordsForFeedback(pendingReadWords);
+        pendingReadWords = 0;
+      }
+      syncFeedbackNudge(false);
       updater.notifyIdle();
     }
   });
@@ -849,7 +954,8 @@ async function bootstrap(): Promise<void> {
         tocModal.dialog.open ||
         settingsModal.dialog.open ||
         calibrationView.isOpen() ||
-        installModal.dialog.open;
+        installModal.dialog.open ||
+        feedbackModal.dialog.open;
       if (anyModalOpen) return;
 
       const target = e.target as HTMLElement | null;

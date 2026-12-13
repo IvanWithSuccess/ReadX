@@ -1,6 +1,14 @@
 export const APP_VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '1.0.0';
 export const BUILD_TIME = typeof __BUILD_TIME__ !== 'undefined' ? __BUILD_TIME__ : '';
 
+/**
+ * Optional opt-in feedback webhook (e.g. a free Formspree endpoint like
+ * "https://formspree.io/f/your_id"). Only ever called when a user explicitly
+ * clicks Submit inside the Feedback dialog — zero background tracking.
+ * When empty, feedback opens a pre-filled GitHub Issue instead.
+ */
+export const FEEDBACK_ENDPOINT = (import.meta.env?.VITE_FEEDBACK_ENDPOINT ?? '').trim();
+
 const FALLBACK_GITHUB_URL = 'https://github.com/IvanWithSuccess/ReadX';
 
 /**

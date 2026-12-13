@@ -37,6 +37,8 @@ jobs:
         run: npm test
 
       - name: Build PWA
+        env:
+          VITE_FEEDBACK_ENDPOINT: ${{ vars.VITE_FEEDBACK_ENDPOINT }}
         run: npm run build
 
       - name: Setup Pages

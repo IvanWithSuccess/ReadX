@@ -1,19 +1,31 @@
 import { unzipSync } from 'fflate';
 import type { ParsedBook } from '../core/types';
+import { parseDocxBytes } from './docx';
 import { parseEpubBytes } from './epub';
 import { parseFb2Bytes } from './fb2';
+import { parseHtmlBytes } from './html';
+import { parsePdfBytes } from './pdf';
+import { parseRtfBytes } from './rtf';
 import { decodeTextBytes, parseMarkdown, parsePlainText } from './text';
 
 // macOS Finder & iOS Files only inspect the final extension (.zip), not compound
-// extensions like .fb2.zip — include .zip and standard MIME types so .fb2.zip is selectable.
+// extensions like .fb2.zip — include .zip and standard MIME types so all formats are selectable.
 export const ACCEPTED_EXTENSIONS =
-  '.epub,.fb2,.zip,.txt,.md,.markdown,application/epub+zip,application/zip,application/x-zip-compressed,text/plain,text/markdown';
+  '.epub,.fb2,.pdf,.docx,.zip,.txt,.md,.markdown,.html,.htm,.rtf,' +
+  'application/epub+zip,application/pdf,' +
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document,' +
+  'application/zip,application/x-zip-compressed,' +
+  'text/plain,text/markdown,text/html,application/rtf,text/rtf';
 
 function stripExtension(filename: string): string {
-  return filename.replace(/(\.fb2\.zip|\.epub|\.fb2|\.zip|\.txt|\.markdown|\.md)$/i, '').trim() || filename;
+  return (
+    filename
+      .replace(/(\.fb2\.zip|\.epub|\.fb2|\.pdf|\.docx|\.zip|\.txt|\.markdown|\.md|\.html?|\.rtf)$/i, '')
+      .trim() || filename
+  );
 }
 
-function parseZipArchive(bytes: Uint8Array, fallbackTitle: string, fileName: string): ParsedBook {
+async function parseZipArchive(bytes: Uint8Array, fallbackTitle: string, fileName: string): Promise<ParsedBook> {
   const entries = unzipSync(bytes);
   const names = Object.keys(entries);
 
@@ -24,6 +36,35 @@ function parseZipArchive(bytes: Uint8Array, fallbackTitle: string, fileName: str
 
   if (names.some((n) => n.toLowerCase() === 'meta-inf/container.xml')) {
     return parseEpubBytes(bytes, fallbackTitle);
+  }
+
+  if (names.some((n) => n.toLowerCase() === 'word/document.xml')) {
+    return parseDocxBytes(bytes, fallbackTitle);
+  }
+
+  const docxName = names.find((n) => n.toLowerCase().endsWith('.docx'));
+  if (docxName) {
+    return parseDocxBytes(entries[docxName], fallbackTitle);
+  }
+
+  const pdfName = names.find((n) => n.toLowerCase().endsWith('.pdf'));
+  if (pdfName) {
+    return parsePdfBytes(entries[pdfName], fallbackTitle);
+  }
+
+  const epubName = names.find((n) => n.toLowerCase().endsWith('.epub'));
+  if (epubName) {
+    return parseEpubBytes(entries[epubName], fallbackTitle);
+  }
+
+  const htmlName = names.find((n) => /\.(html?)$/i.test(n));
+  if (htmlName) {
+    return parseHtmlBytes(entries[htmlName], fallbackTitle);
+  }
+
+  const rtfName = names.find((n) => n.toLowerCase().endsWith('.rtf'));
+  if (rtfName) {
+    return parseRtfBytes(entries[rtfName], fallbackTitle);
   }
 
   const mdName = names.find((n) => /\.(md|markdown)$/i.test(n));
@@ -51,8 +92,16 @@ export async function parseFile(file: File): Promise<ParsedBook> {
     parsed = parseEpubBytes(bytes, fallbackTitle);
   } else if (lower.endsWith('.fb2')) {
     parsed = parseFb2Bytes(bytes, fallbackTitle);
+  } else if (lower.endsWith('.pdf')) {
+    parsed = await parsePdfBytes(bytes, fallbackTitle);
+  } else if (lower.endsWith('.docx')) {
+    parsed = parseDocxBytes(bytes, fallbackTitle);
   } else if (lower.endsWith('.zip')) {
-    parsed = parseZipArchive(bytes, fallbackTitle, file.name);
+    parsed = await parseZipArchive(bytes, fallbackTitle, file.name);
+  } else if (lower.endsWith('.html') || lower.endsWith('.htm')) {
+    parsed = parseHtmlBytes(bytes, fallbackTitle);
+  } else if (lower.endsWith('.rtf')) {
+    parsed = parseRtfBytes(bytes, fallbackTitle);
   } else if (lower.endsWith('.md') || lower.endsWith('.markdown')) {
     parsed = parseMarkdown(decodeTextBytes(bytes), fallbackTitle, 'md');
   } else if (lower.endsWith('.txt')) {

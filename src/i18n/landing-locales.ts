@@ -14,7 +14,7 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
     eyebrow: 'Open Source · Free · Offline PWA',
     heroTitle: 'Read twice as fast — without your eyes chasing lines',
     heroLead:
-      'ReadX flashes one word at a time inside a minimal ORP focal reticle on a blank screen. Your eyes stay still, focus deepens, and EPUB, FB2, TXT, and Markdown books open locally and work offline.',
+      'ReadX flashes one word at a time inside a minimal ORP focal reticle on a blank screen. Your eyes stay still, focus deepens, and PDF, DOCX, EPUB, FB2, TXT, Markdown, HTML, and RTF files open locally and work offline.',
     demoLabel: 'Live RSVP preview',
     demoPlay: 'Play',
     demoPause: 'Pause',
@@ -59,8 +59,8 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
         desc: 'Optional built-in audio rhythms (Soft pulse, Lo-Fi beat, Cadence tap, Focus drone) synced 1:1 with each word transition to hold concentration.',
       },
       {
-        title: 'EPUB, FB2, FB2.ZIP, TXT, Markdown',
-        desc: 'Drop books straight into the browser or paste articles directly. Extracts covers, tables of contents, and legacy encodings.',
+        title: 'PDF, DOCX, EPUB, FB2, TXT, HTML, RTF',
+        desc: 'Drop books and documents straight into the browser or paste articles directly. Extracts covers, headings, PDF outlines, and legacy encodings 100% locally.',
       },
       {
         title: 'Pause bookmarks & notes',
@@ -105,7 +105,7 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
     eyebrow: 'Open Source · Бесплатно · Оффлайн PWA',
     heroTitle: 'Читайте вдвое быстрее — без беготни глаз по строкам',
     heroLead:
-      'ReadX показывает по одному слову в центре пустого экрана с фокусным прицелом ORP. Глаза остаются неподвижными, внимание не рассеивается, а книги в EPUB, FB2, TXT и Markdown открываются мгновенно и работают без интернета.',
+      'ReadX показывает по одному слову в центре пустого экрана с фокусным прицелом ORP. Глаза остаются неподвижными, внимание не рассеивается, а файлы PDF, DOCX, EPUB, FB2, TXT, Markdown, HTML и RTF открываются локально и работают оффлайн.',
     demoLabel: 'Живой пример RSVP',
     demoPlay: 'Запустить',
     demoPause: 'Пауза',
@@ -150,8 +150,8 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
         desc: 'Опциональный аудиоритм (Мягкий пульс, Lo-Fi бит, Метроном, Фокус-фон), синхронизированный 1:1 со сменой каждого слова и темпом чтения.',
       },
       {
-        title: 'EPUB, FB2, FB2.ZIP, TXT, Markdown',
-        desc: 'Загружайте книги перетаскиванием или вставляйте статьи текстом. Поддерживаются обложки, оглавление и кодировка Windows-1251.',
+        title: 'PDF, DOCX, EPUB, FB2, TXT, HTML, RTF',
+        desc: 'Загружайте книги и документы перетаскиванием или вставляйте текст. Извлекает обложки, заголовки Word/PDF, оглавление и кодировку Windows-1251 локально.',
       },
       {
         title: 'Закладки к паузам',
@@ -196,7 +196,7 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
     eyebrow: 'Open Source · Безкоштовно · Офлайн PWA',
     heroTitle: 'Читайте вдвічі швидше — без біганини очей по рядках',
     heroLead:
-      'ReadX показує по одному слову в центрі чистого екрана з фокусним прицілом ORP. Очі залишаються нерухомими, концентрація зростає, а книжки EPUB, FB2, TXT і Markdown працюють локально та офлайн.',
+      'ReadX показує по одному слову в центрі чистого екрана з фокусним прицілом ORP. Очі залишаються нерухомими, концентрація зростає, а файли PDF, DOCX, EPUB, FB2, TXT, Markdown, HTML і RTF працюють локально та офлайн.',
     demoLabel: 'Живий приклад RSVP',
     demoPlay: 'Запустити',
     demoPause: 'Пауза',
@@ -241,8 +241,8 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
         desc: 'Опціональний аудіоритм (М’який пульс, Lo-Fi біт, Метроном, Фокус-фон), синхронізований 1:1 зі зміною кожного слова.',
       },
       {
-        title: 'EPUB, FB2, FB2.ZIP, TXT, Markdown',
-        desc: 'Завантажуйте книжки перетягуванням або вставляйте статті текстом. Підтримуються обкладинки, зміст і Windows-1251.',
+        title: 'PDF, DOCX, EPUB, FB2, TXT, HTML, RTF',
+        desc: 'Завантажуйте книжки й документи перетягуванням або вставляйте текст. Підтримуються обкладинки, заголовки Word/PDF, зміст і Windows-1251.',
       },
       {
         title: 'Закладки до пауз',
@@ -287,7 +287,7 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
     eyebrow: 'Open Source · Gratis · PWA sin conexión',
     heroTitle: 'Lee el doble de rápido — sin que tus ojos persigan líneas',
     heroLead:
-      'ReadX muestra una palabra a la vez dentro de una mira focal ORP sobre una pantalla limpia. Tus ojos descansan fijos y tus libros EPUB, FB2, TXT y Markdown funcionan localmente sin conexión.',
+      'ReadX muestra una palabra a la vez dentro de una mira focal ORP sobre una pantalla limpia. Tus ojos descansan fijos y tus archivos PDF, DOCX, EPUB, FB2, TXT, Markdown, HTML y RTF funcionan localmente sin conexión.',
     demoLabel: 'Vista previa RSVP',
     demoPlay: 'Iniciar',
     demoPause: 'Pausa',
@@ -332,8 +332,8 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
         desc: 'Cuatro ritmos de audio opcionales (Pulso suave, Lo-Fi, Metrónomo, Fondo cálido) sincronizados 1:1 con cada palabra.',
       },
       {
-        title: 'EPUB, FB2, FB2.ZIP, TXT y Markdown',
-        desc: 'Arrastra tus libros al navegador o pega cualquier artículo. Extrae portadas, capítulos y codificaciones antiguas.',
+        title: 'PDF, DOCX, EPUB, FB2, TXT, HTML, RTF',
+        desc: 'Arrastra libros y documentos al navegador o pega texto. Extrae portadas, títulos de Word/PDF, capítulos y codificaciones antiguas sin subir nada.',
       },
       {
         title: 'Marcadores en pausas y notas',
@@ -378,7 +378,7 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
     eyebrow: 'Open Source · Kostenlos · Offline-PWA',
     heroTitle: 'Doppelt so schnell lesen — ohne Zeilenjagd für die Augen',
     heroLead:
-      'ReadX zeigt Wort für Wort im ruhigen ORP-Fokus auf leerem Bildschirm. Deine Augen bleiben ruhig, der Fokus vertieft sich und EPUB-, FB2-, TXT- sowie Markdown-Bücher funktionieren lokal und offline.',
+      'ReadX zeigt Wort für Wort im ruhigen ORP-Fokus auf leerem Bildschirm. Deine Augen bleiben ruhig, der Fokus vertieft sich und PDF-, DOCX-, EPUB-, FB2-, TXT-, Markdown-, HTML- und RTF-Dateien funktionieren lokal und offline.',
     demoLabel: 'Live-RSVP-Vorschau',
     demoPlay: 'Start',
     demoPause: 'Pause',
@@ -423,8 +423,8 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
         desc: 'Vier optionale Audio-Rhythmen (Sanfter Puls, Lo-Fi, Metronom, Fokus-Klang) exakt 1:1 mit jedem Wortwechsel synchronisiert.',
       },
       {
-        title: 'EPUB, FB2, FB2.ZIP, TXT, Markdown',
-        desc: 'Bücher einfach hineinziehen oder Text einfügen. Unterstützt Cover, Inhaltsverzeichnisse und ältere Zeichensätze.',
+        title: 'PDF, DOCX, EPUB, FB2, TXT, HTML, RTF',
+        desc: 'Bücher und Dokumente einfach hineinziehen oder Text einfügen. Extrahiert Cover, Word-/PDF-Überschriften, Kapitel und ältere Zeichensätze lokal.',
       },
       {
         title: 'Lesezeichen bei Pausen & Notizen',
@@ -469,7 +469,7 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
     eyebrow: 'Open Source · Gratuit · PWA hors ligne',
     heroTitle: 'Lisez deux fois plus vite — sans balayer les lignes des yeux',
     heroLead:
-      'ReadX affiche un mot à la fois dans un viseur focal ORP sur un écran épuré. Vos yeux restent immobiles, votre attention s’ancre et vos livres EPUB, FB2, TXT et Markdown fonctionnent localement hors ligne.',
+      'ReadX affiche un mot à la fois dans un viseur focal ORP sur un écran épuré. Vos yeux restent immobiles, votre attention s’ancre et vos fichiers PDF, DOCX, EPUB, FB2, TXT, Markdown, HTML et RTF fonctionnent localement hors ligne.',
     demoLabel: 'Aperçu RSVP en direct',
     demoPlay: 'Lancer',
     demoPause: 'Pause',
@@ -514,8 +514,8 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
         desc: 'Quatre rythmes optionnels (Pulsation douce, Lo-Fi, Métronome, Fond sonore) synchronisés 1:1 avec chaque mot.',
       },
       {
-        title: 'EPUB, FB2, FB2.ZIP, TXT et Markdown',
-        desc: 'Déposez vos livres dans le navigateur ou collez un texte. Couvertures, sommaires et encodages pris en charge.',
+        title: 'PDF, DOCX, EPUB, FB2, TXT, HTML, RTF',
+        desc: 'Déposez livres et documents dans le navigateur ou collez un texte. Couvertures, titres Word/PDF, sommaires et encodages traités 100 % en local.',
       },
       {
         title: 'Signets de pause et notes',
@@ -560,7 +560,7 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
     eyebrow: 'Open Source · Grátis · PWA offline',
     heroTitle: 'Leia duas vezes mais rápido — sem cansar os olhos nas linhas',
     heroLead:
-      'O ReadX exibe uma palavra por vez no centro de uma tela limpa com mira focal ORP. Seus olhos ficam estáveis, o foco aumenta e seus livros EPUB, FB2, TXT e Markdown funcionam localmente offline.',
+      'O ReadX exibe uma palavra por vez no centro de uma tela limpa com mira focal ORP. Seus olhos ficam estáveis, o foco aumenta e seus arquivos PDF, DOCX, EPUB, FB2, TXT, Markdown, HTML e RTF funcionam localmente offline.',
     demoLabel: 'Demonstração RSVP ao vivo',
     demoPlay: 'Iniciar',
     demoPause: 'Pausar',
@@ -605,8 +605,8 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
         desc: 'Quatro ritmos de áudio opcionais (Pulso suave, Lo-Fi, Metrônomo, Fundo quente) sincronizados 1:1 com cada palavra.',
       },
       {
-        title: 'EPUB, FB2, FB2.ZIP, TXT e Markdown',
-        desc: 'Arraste livros para o navegador ou cole textos. Extrai capas, sumários e codificações antigas.',
+        title: 'PDF, DOCX, EPUB, FB2, TXT, HTML, RTF',
+        desc: 'Arraste livros e documentos para o navegador ou cole textos. Extrai capas, títulos do Word/PDF, sumários e codificações antigas localmente.',
       },
       {
         title: 'Marcadores em pausas e notas',
@@ -651,7 +651,7 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
     eyebrow: 'Open Source · Darmowe · PWA offline',
     heroTitle: 'Czytaj dwa razy szybciej — bez biegania oczami po linijkach',
     heroLead:
-      'ReadX wyświetla po jednym słowie w centrum czystego ekranu z punktem skupienia ORP. Oczy pozostają nieruchome, a książki EPUB, FB2, TXT i Markdown działają lokalnie i offline.',
+      'ReadX wyświetla po jednym słowie w centrum czystego ekranu z punktem skupienia ORP. Oczy pozostają nieruchome, a pliki PDF, DOCX, EPUB, FB2, TXT, Markdown, HTML i RTF działają lokalnie i offline.',
     demoLabel: 'Podgląd RSVP na żywo',
     demoPlay: 'Start',
     demoPause: 'Pauza',
@@ -696,8 +696,8 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
         desc: 'Cztery opcjonalne rytmy audio (Miękki puls, Lo-Fi, Metronom, Ciepłe tło) zsynchronizowane 1:1 ze zmianą słów.',
       },
       {
-        title: 'EPUB, FB2, FB2.ZIP, TXT i Markdown',
-        desc: 'Przeciągnij książki do przeglądarki lub wklej tekst. Obsługa okładek, spisu treści i starszych kodowań.',
+        title: 'PDF, DOCX, EPUB, FB2, TXT, HTML, RTF',
+        desc: 'Przeciągnij książki i dokumenty do przeglądarki lub wklej tekst. Obsługa okładek, nagłówków Word/PDF, spisu treści i starszych kodowań lokalnie.',
       },
       {
         title: 'Zakładki na pauzach i notatki',

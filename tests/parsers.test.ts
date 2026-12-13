@@ -1,8 +1,12 @@
 import { strToU8, zipSync } from 'fflate';
 import { describe, expect, it } from 'vitest';
 import { ACCEPTED_EXTENSIONS } from '../src/parsers';
+import { parseDocxBytes } from '../src/parsers/docx';
 import { parseEpubBytes } from '../src/parsers/epub';
 import { parseFb2Bytes } from '../src/parsers/fb2';
+import { parseHtmlBytes } from '../src/parsers/html';
+import { extractPageParagraphs } from '../src/parsers/pdf';
+import { parseRtfBytes } from '../src/parsers/rtf';
 import { parseMarkdown, parsePlainText } from '../src/parsers/text';
 
 describe('Book & document parsers', () => {
@@ -185,6 +189,116 @@ describe('Book & document parsers', () => {
     });
 
     expect(() => parseEpubBytes(epubBytes, 'DRM Book')).toThrow('DRM_PROTECTED');
+  });
+
+  it('parses DOCX files with metadata, Heading chapters, and skips deleted revisions', () => {
+    const coreXml = `<?xml version="1.0" encoding="UTF-8"?>
+      <cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties"
+        xmlns:dc="http://purl.org/dc/elements/1.1/">
+        <dc:title>Word Document</dc:title>
+        <dc:creator>Ivan Petrov</dc:creator>
+      </cp:coreProperties>`;
+
+    const documentXml = `<?xml version="1.0" encoding="UTF-8"?>
+      <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+        <w:body>
+          <w:p>
+            <w:pPr><w:pStyle w:val="Heading1"/></w:pPr>
+            <w:r><w:t>Chapter One</w:t></w:r>
+          </w:p>
+          <w:p>
+            <w:r><w:t>Hello </w:t></w:r>
+            <w:del><w:r><w:delText>removed</w:delText></w:r></w:del>
+            <w:r><w:t>Word reader!</w:t></w:r>
+          </w:p>
+          <w:p>
+            <w:pPr><w:pStyle w:val="Heading2"/></w:pPr>
+            <w:r><w:t>Details</w:t></w:r>
+          </w:p>
+          <w:p>
+            <w:r><w:t>Second section body.</w:t></w:r>
+          </w:p>
+        </w:body>
+      </w:document>`;
+
+    const docxBytes = zipSync({
+      'docProps/core.xml': strToU8(coreXml),
+      'word/document.xml': strToU8(documentXml),
+    });
+
+    const parsed = parseDocxBytes(docxBytes, 'Fallback');
+    expect(parsed.format).toBe('docx');
+    expect(parsed.title).toBe('Word Document');
+    expect(parsed.author).toBe('Ivan Petrov');
+    expect(parsed.chapters.map((c) => c.title)).toEqual(['Chapter One', 'Details']);
+    const words = parsed.tokens.map((t) => t.text);
+    expect(words).toContain('Hello');
+    expect(words).toContain('reader!');
+    expect(words).not.toContain('removed');
+  });
+
+  it('reconstructs PDF page paragraphs, rejoins hyphenated wraps, and drops standalone page numbers', () => {
+    const items = [
+      { str: '12', height: 10, transform: [10, 0, 0, 10, 280, 780], hasEOL: true },
+      { str: 'Быстрое скоро-', height: 12, transform: [12, 0, 0, 12, 50, 700], hasEOL: true },
+      { str: 'чтение экономит время.', height: 12, transform: [12, 0, 0, 12, 50, 686], hasEOL: true },
+      { str: 'Новый абзац начинается ниже.', height: 12, transform: [12, 0, 0, 12, 50, 650], hasEOL: true },
+      { str: '- 12 -', height: 10, transform: [10, 0, 0, 10, 280, 40], hasEOL: true },
+    ];
+
+    const paragraphs = extractPageParagraphs(items);
+    expect(paragraphs).toEqual([
+      'Быстрое скорочтение экономит время.',
+      'Новый абзац начинается ниже.',
+    ]);
+  });
+
+  it('parses HTML articles while stripping navigation, footer, and scripts', () => {
+    const html = `<!DOCTYPE html>
+      <html>
+        <head><title>Web Article</title><meta name="author" content="Jane Doe"><script>alert(1)</script></head>
+        <body>
+          <nav>Menu Home About</nav>
+          <article>
+            <h1>Main Section</h1>
+            <p>Clean article content for focused speed reading without navigation noise.</p>
+            <h2>Second Part</h2>
+            <p>Another informative paragraph with enough words to qualify as the main article body.</p>
+          </article>
+          <footer>Copyright 2026</footer>
+        </body>
+      </html>`;
+
+    const parsed = parseHtmlBytes(strToU8(html), 'Fallback');
+    expect(parsed.format).toBe('html');
+    expect(parsed.title).toBe('Web Article');
+    expect(parsed.author).toBe('Jane Doe');
+    expect(parsed.chapters.map((c) => c.title)).toEqual(['Main Section', 'Second Part']);
+    const words = parsed.tokens.map((t) => t.text);
+    expect(words).toContain('focused');
+    expect(words).not.toContain('Menu');
+    expect(words).not.toContain('Copyright');
+  });
+
+  it('parses RTF documents with Windows-1251 Cyrillic hex escapes and Unicode controls', () => {
+    // Windows-1251 hex for "Привет" is cf f0 e8 e2 e5 f2
+    const rtf = `{\\rtf1\\ansi\\ansicpg1251{\\fonttbl{\\f0 Times New Roman;}}
+      \\'cf\\'f0\\'e8\\'e2\\'e5\\'f2 \\u1084?\\u1080?\\u1088?!\\par
+      Second paragraph in RTF.}`;
+
+    const parsed = parseRtfBytes(strToU8(rtf), 'RTF Note');
+    expect(parsed.format).toBe('rtf');
+    const words = parsed.tokens.map((t) => t.text);
+    expect(words).toContain('Привет');
+    expect(words).toContain('мир!');
+    expect(words).toContain('RTF.');
+    expect(words).not.toContain('Times');
+  });
+
+  it('exposes all supported book and document extensions in file picker accept list', () => {
+    for (const ext of ['.pdf', '.docx', '.epub', '.fb2', '.zip', '.txt', '.md', '.html', '.rtf']) {
+      expect(ACCEPTED_EXTENSIONS).toContain(ext);
+    }
   });
 });
 

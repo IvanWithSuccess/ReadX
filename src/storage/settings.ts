@@ -5,6 +5,15 @@ import { isSupportedLanguage } from '../i18n/types';
 const SETTINGS_KEY = 'readx.settings.v1';
 const LAST_BOOK_KEY = 'readx.lastBookId.v1';
 const CALIBRATION_SEEN_KEY = 'readx.calibrationSeen.v1';
+const FEEDBACK_STATE_KEY = 'readx.feedbackState.v1';
+
+export const FEEDBACK_PROMPT_WORD_THRESHOLD = 250;
+
+export interface FeedbackState {
+  wordsRead: number;
+  dismissed: boolean;
+  submitted: boolean;
+}
 
 export const DEFAULT_FONT_SIZE = 54;
 export const DEFAULT_BEAT_VOLUME = 0.35;
@@ -145,6 +154,50 @@ export function markCalibrationPromptSeen(): void {
   } catch {
     // Ignore
   }
+}
+
+export function loadFeedbackState(): FeedbackState {
+  try {
+    const raw = localStorage.getItem(FEEDBACK_STATE_KEY);
+    if (!raw) return { wordsRead: 0, dismissed: false, submitted: false };
+    const parsed = JSON.parse(raw) as Partial<FeedbackState>;
+    return {
+      wordsRead: typeof parsed.wordsRead === 'number' && parsed.wordsRead > 0 ? Math.floor(parsed.wordsRead) : 0,
+      dismissed: Boolean(parsed.dismissed),
+      submitted: Boolean(parsed.submitted),
+    };
+  } catch {
+    return { wordsRead: 0, dismissed: false, submitted: false };
+  }
+}
+
+function saveFeedbackState(state: FeedbackState): void {
+  try {
+    localStorage.setItem(FEEDBACK_STATE_KEY, JSON.stringify(state));
+  } catch {
+    // Ignore
+  }
+}
+
+export function recordReadWordsForFeedback(deltaWords: number): FeedbackState {
+  const current = loadFeedbackState();
+  if (deltaWords <= 0 || current.dismissed || current.submitted) return current;
+  const next: FeedbackState = {
+    ...current,
+    wordsRead: current.wordsRead + Math.floor(deltaWords),
+  };
+  saveFeedbackState(next);
+  return next;
+}
+
+export function markFeedbackDismissed(): void {
+  const current = loadFeedbackState();
+  saveFeedbackState({ ...current, dismissed: true });
+}
+
+export function markFeedbackSubmitted(): void {
+  const current = loadFeedbackState();
+  saveFeedbackState({ ...current, dismissed: true, submitted: true });
 }
 
 function clampNumber(value: unknown, min: number, max: number, fallback: number): number {

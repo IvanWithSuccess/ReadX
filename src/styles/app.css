@@ -2368,6 +2368,188 @@ dialog.cal-dialog::backdrop {
   }
 }
 
+/* =========================================================================
+   Opt-in Zero-Tracking Feedback Nudge & Sheet
+   ========================================================================= */
+
+.feedback-nudge {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 5px 6px 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.feedback-nudge[hidden] {
+  display: none;
+}
+
+.feedback-nudge-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.feedback-nudge-btn {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border: none;
+  border-radius: 999px;
+  background: var(--primary-bg);
+  color: var(--primary-fg);
+  font-size: 11.5px;
+  font-weight: 600;
+  transition: opacity 140ms ease;
+}
+
+.feedback-nudge-btn:hover {
+  opacity: 0.88;
+}
+
+.feedback-nudge-close {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-subtle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.feedback-nudge-close:hover {
+  color: var(--text);
+  background: var(--bg-surface);
+}
+
+.feedback-nudge-close svg {
+  width: 13px;
+  height: 13px;
+}
+
+.feedback-privacy-note {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.feedback-stars {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.feedback-star-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-sheet);
+  color: var(--text-subtle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+
+.feedback-star-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.feedback-star-btn.is-filled {
+  border-color: var(--orp-color);
+  color: var(--orp-color);
+  background: var(--bg-surface);
+}
+
+.feedback-star-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.feedback-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.feedback-tag-btn {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.feedback-tag-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.feedback-tag-btn[aria-pressed="true"] {
+  border-color: var(--orp-color);
+  background: var(--bg-surface);
+  color: var(--text);
+}
+
+.feedback-textarea {
+  min-height: 96px;
+}
+
+.feedback-error {
+  margin: 0;
+  font-size: 12px;
+  color: var(--danger);
+}
+
+.feedback-error[hidden] {
+  display: none;
+}
+
+.feedback-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.feedback-actions .primary-btn,
+.feedback-actions .ghost-btn {
+  width: 100%;
+  min-height: 40px;
+  text-decoration: none;
+}
+
+.feedback-thanks {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 12px 0;
+}
+
+.feedback-thanks-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
 @media (prefers-reduced-motion: reduce) {
 
   *,

@@ -31,6 +31,7 @@ export function createSettingsModal(callbacks: {
   onCheckUpdates: () => Promise<'updating' | 'up-to-date' | 'unavailable'>;
   onPreviewBeat: (mode: BeatMode) => void;
   onOpenInstallGuide: () => void;
+  onOpenFeedback: () => void;
 }): SettingsModalController {
   const dialog = document.createElement('dialog');
   dialog.className = 'sheet-dialog sheet-right';
@@ -619,6 +620,21 @@ export function createSettingsModal(callbacks: {
       aboutGroup.append(installRowBtn);
     }
 
+    const feedbackRowBtn = document.createElement('button');
+    feedbackRowBtn.type = 'button';
+    feedbackRowBtn.className = 'settings-link-cell';
+    feedbackRowBtn.innerHTML = `
+      <span class="setting-label-group">
+        <span class="setting-label">${t.feedbackSettingsLabel}</span>
+        <span class="setting-hint">${t.feedbackSettingsHint}</span>
+      </span>
+      ${ICONS.feedback}
+    `;
+    feedbackRowBtn.addEventListener('click', () => {
+      dialog.close();
+      callbacks.onOpenFeedback();
+    });
+
     const siteLink = document.createElement('a');
     siteLink.className = 'settings-link-cell';
     siteLink.href = getLandingPageUrl();
@@ -692,7 +708,7 @@ export function createSettingsModal(callbacks: {
     });
 
     updateCell.append(verRow, checkBtn);
-    aboutGroup.append(siteLink, githubLink, updateCell);
+    aboutGroup.append(feedbackRowBtn, siteLink, githubLink, updateCell);
     aboutBlock.append(aboutGroup);
 
     // Footer with global Reset to Defaults

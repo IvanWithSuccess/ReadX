@@ -1,4 +1,4 @@
-export type BookFormat = 'epub' | 'fb2' | 'txt' | 'md' | 'paste';
+export type BookFormat = 'epub' | 'fb2' | 'pdf' | 'docx' | 'txt' | 'md' | 'html' | 'rtf' | 'paste';
 
 export type ThemeId = 'dark' | 'amoled' | 'light' | 'sepia';
 

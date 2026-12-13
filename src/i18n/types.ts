@@ -130,7 +130,9 @@ export interface Translations {
   pausedWhisperDesktop: string;
   pausedWhisperTouch: string;
   dropOverlayText: string;
+  importingFile: string;
   errorUnsupported: string;
+  errorScannedPdf: string;
   errorEmpty: string;
   errorDrm: string;
   errorParse: string;
@@ -190,6 +192,37 @@ export interface Translations {
   calRetryBtn: string;
   calAppliedToast: string;
   calReadyWord: string;
+  feedbackNudgeText: string;
+  feedbackNudgeBtn: string;
+  feedbackSettingsLabel: string;
+  feedbackSettingsHint: string;
+  feedbackTitle: string;
+  feedbackPrivacyNote: string;
+  feedbackRatingLabel: string;
+  feedbackRatingPrompt: string;
+  feedbackRatingLabels: [string, string, string, string, string];
+  feedbackTopicsLabel: string;
+  feedbackTags: {
+    speed: string;
+    formats: string;
+    beat: string;
+    mobile: string;
+    idea: string;
+  };
+  feedbackCommentLabel: string;
+  feedbackCommentPlaceholder: string;
+  feedbackIncludeSetup: string;
+  feedbackSendDirect: string;
+  feedbackSending: string;
+  feedbackSendGithub: string;
+  feedbackCopyBtn: string;
+  feedbackValidationError: string;
+  feedbackSendError: string;
+  feedbackSentToast: string;
+  feedbackCopiedToast: string;
+  feedbackThanksTitle: string;
+  feedbackThanksDesc: string;
+  feedbackStarGithub: string;
 }
 
 export interface LandingCopy {
