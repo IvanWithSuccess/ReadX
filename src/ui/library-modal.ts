@@ -18,7 +18,7 @@ export function createLibraryModal(callbacks: {
   onPasteSubmit: (text: string, title: string) => void;
 }): LibraryModalController {
   const dialog = document.createElement('dialog');
-  dialog.className = 'sheet-dialog sheet-left';
+  dialog.className = 'sheet-dialog sheet-right';
   dialog.id = 'library-dialog';
   dialog.setAttribute('aria-labelledby', 'library-dialog-title');
   attachLightDismissFallback(dialog);
@@ -261,39 +261,42 @@ export function createLibraryModal(callbacks: {
       openBtn.append(info);
       li.append(openBtn);
 
-      if (pendingDeleteId === book.id) {
-        const confirmBtn = document.createElement('button');
-        confirmBtn.type = 'button';
-        confirmBtn.className = 'primary-btn';
-        confirmBtn.style.padding = '5px 10px';
-        confirmBtn.style.background = 'var(--danger)';
-        confirmBtn.style.color = '#ffffff';
-        confirmBtn.textContent = t.delete;
-        confirmBtn.addEventListener('click', () => {
-          pendingDeleteId = null;
-          callbacks.onDeleteBook(book.id);
-        });
+      const isProtectedSample = Boolean(book.isSample) || book.id.startsWith('sample-');
+      if (!isProtectedSample) {
+        if (pendingDeleteId === book.id) {
+          const confirmBtn = document.createElement('button');
+          confirmBtn.type = 'button';
+          confirmBtn.className = 'primary-btn';
+          confirmBtn.style.padding = '5px 10px';
+          confirmBtn.style.background = 'var(--danger)';
+          confirmBtn.style.color = '#ffffff';
+          confirmBtn.textContent = t.delete;
+          confirmBtn.addEventListener('click', () => {
+            pendingDeleteId = null;
+            callbacks.onDeleteBook(book.id);
+          });
 
-        const cancelBtn = document.createElement('button');
-        cancelBtn.type = 'button';
-        cancelBtn.className = 'step-btn';
-        cancelBtn.textContent = t.cancel;
-        cancelBtn.addEventListener('click', () => {
-          pendingDeleteId = null;
-          if (lastT) render(lastBooks, lastActiveId, lastT);
-        });
-        li.append(cancelBtn, confirmBtn);
-      } else {
-        const delBtn = document.createElement('button');
-        delBtn.type = 'button';
-        delBtn.className = 'book-delete-btn';
-        delBtn.setAttribute('aria-label', `${t.deleteBook}: ${book.title}`);
-        delBtn.innerHTML = ICONS.trash;
-        delBtn.addEventListener('click', () => {
-          pendingDeleteId = book.id;
-          if (lastT) render(lastBooks, lastActiveId, lastT);
-        });
-        li.append(delBtn);
+          const cancelBtn = document.createElement('button');
+          cancelBtn.type = 'button';
+          cancelBtn.className = 'step-btn';
+          cancelBtn.textContent = t.cancel;
+          cancelBtn.addEventListener('click', () => {
+            pendingDeleteId = null;
+            if (lastT) render(lastBooks, lastActiveId, lastT);
+          });
+          li.append(cancelBtn, confirmBtn);
+        } else {
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'book-delete-btn';
+          delBtn.setAttribute('aria-label', `${t.deleteBook}: ${book.title}`);
+          delBtn.innerHTML = ICONS.trash;
+          delBtn.addEventListener('click', () => {
+            pendingDeleteId = book.id;
+            if (lastT) render(lastBooks, lastActiveId, lastT);
+          });
+          li.append(delBtn);
+        }
       }
 
       bookList.append(li);

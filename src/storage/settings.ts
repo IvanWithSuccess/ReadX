@@ -1,5 +1,6 @@
 import { DEFAULT_BASE_WPM, MAX_WPM, MIN_WPM } from '../core/presets';
 import type { BeatMode, Language, ReaderSettings, ThemeId } from '../core/types';
+import { isSupportedLanguage } from '../i18n/types';
 
 const SETTINGS_KEY = 'readx.settings.v1';
 const LAST_BOOK_KEY = 'readx.lastBookId.v1';
@@ -26,8 +27,9 @@ export const ORP_COLOR_PRESETS = [
 export function detectBrowserLanguage(): Language {
   if (typeof navigator === 'undefined') return 'en';
   const langs = navigator.languages?.length ? navigator.languages : [navigator.language];
-  for (const lang of langs) {
-    if (lang.toLowerCase().startsWith('ru')) return 'ru';
+  for (const raw of langs) {
+    const base = (raw ?? '').toLowerCase().split('-')[0];
+    if (isSupportedLanguage(base)) return base;
   }
   return 'en';
 }
@@ -80,7 +82,7 @@ export function loadSettings(): ReaderSettings {
         typeof parsed.beatVolume === 'number' && !Number.isNaN(parsed.beatVolume)
           ? Math.min(1, Math.max(0.05, Number(parsed.beatVolume.toFixed(2))))
           : defaults.beatVolume,
-      language: parsed.language === 'ru' || parsed.language === 'en' ? parsed.language : defaults.language,
+      language: isSupportedLanguage(parsed.language) ? parsed.language : defaults.language,
     };
   } catch {
     return defaults;

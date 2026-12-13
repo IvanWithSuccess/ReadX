@@ -2,7 +2,7 @@ import { tokenizeSections } from '../core/tokenizer';
 import type { ParsedBook, ParsedSection } from '../core/types';
 
 const TXT_CHAPTER_RE =
-  /^(?:(?:глава|часть|раздел|книга|эпилог|пролог|введение|предисловие|chapter|part|book|prologue|epilogue|introduction)(?:\s|$|[.:—–-]).{0,80}|[IVXLCDM]+\.?(?:\s+.{1,60})?)$/i;
+  /^(?:(?:глава|часть|раздел|розділ|частина|книга|эпилог|епілог|пролог|введение|вступ|предисловие|передмова|chapter|part|book|prologue|epilogue|introduction|capítulo|capitulo|parte|prólogo|epílogo|kapitel|teil|buch|vorwort|einleitung|chapitre|partie|livre|préface|rozdział|część|księga|wstęp)(?:\s|$|[.:—–-]).{0,80}|[IVXLCDM]+\.?(?:\s+.{1,60})?)$/i;
 
 /**
  * Decodes raw bytes with UTF-8 first, falling back to Windows-1251 if

@@ -8,45 +8,116 @@ import { computeChunkDelayMs } from '../core/tokenizer';
 import type { Language, Token } from '../core/types';
 import { getCalibrationTokens } from '../data/samples';
 import type { Translations } from '../i18n';
-import { attachLightDismissFallback } from './dialogs';
 import { ICONS } from './icons';
 
-export interface CalibrationModalController {
-  dialog: HTMLDialogElement;
+export interface CalibrationViewController {
+  element: HTMLElement;
+  isOpen: () => boolean;
   open: (lang: Language, t: Translations, isFirstLaunch?: boolean) => void;
   close: () => void;
 }
 
 const START_WPM = 180;
 const STEP_WPM = 15;
-const STEP_DWELL_MS = 3800; // Gentle ~3.8s dwell at every speed tier
+const STEP_DWELL_MS = 3800;
 const MIN_WORDS_PER_STEP = 10;
 const MAX_TEST_WPM = 720;
 
-export function createCalibrationModal(
+/**
+ * Full-screen in-stage Speed Calibration view.
+ * Renders directly over the full viewport using the exact same focal reticle
+ * and locked word slot height as the main reader — zero popup box, zero vertical jumping.
+ */
+export function createCalibrationView(
   onApply: (calibratedBaseWpm: number) => void,
   onDismiss?: () => void,
-): CalibrationModalController {
-  const dialog = document.createElement('dialog');
-  dialog.className = 'cal-dialog';
-  dialog.id = 'calibration-dialog';
-  dialog.setAttribute('aria-labelledby', 'cal-dialog-title');
-  attachLightDismissFallback(dialog);
+): CalibrationViewController {
+  const overlay = document.createElement('section');
+  overlay.className = 'cal-fullscreen';
+  overlay.id = 'calibration-view';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
+  overlay.setAttribute('aria-labelledby', 'cal-view-title');
+  overlay.hidden = true;
 
-  const header = document.createElement('div');
-  header.className = 'sheet-header';
+  // Top bar
+  const topBar = document.createElement('header');
+  topBar.className = 'cal-top-bar';
+
+  const titleWrap = document.createElement('div');
+  titleWrap.className = 'cal-top-title-wrap';
+  const brandMark = document.createElement('span');
+  brandMark.className = 'brand-mark';
+  brandMark.setAttribute('aria-hidden', 'true');
+  brandMark.innerHTML = 'R<span class="accent">X</span>';
   const titleEl = document.createElement('h1');
-  titleEl.id = 'cal-dialog-title';
+  titleEl.id = 'cal-view-title';
+  titleEl.className = 'cal-top-title';
+  titleWrap.append(brandMark, titleEl);
+
+  const topRight = document.createElement('div');
+  topRight.className = 'cal-top-right';
+  const liveBadge = document.createElement('span');
+  liveBadge.className = 'cal-live-pill';
+  liveBadge.hidden = true;
+
   const closeBtn = document.createElement('button');
   closeBtn.type = 'button';
   closeBtn.className = 'icon-btn';
   closeBtn.innerHTML = ICONS.close;
-  closeBtn.addEventListener('click', () => dialog.close());
-  header.append(titleEl, closeBtn);
+  closeBtn.addEventListener('click', () => close());
 
-  const body = document.createElement('div');
-  body.className = 'cal-body';
-  dialog.append(header, body);
+  topRight.append(liveBadge, closeBtn);
+  topBar.append(titleWrap, topRight);
+
+  // Center area: switches smoothly between full-screen reticle stage & result card
+  const centerArea = document.createElement('div');
+  centerArea.className = 'cal-center';
+
+  // Reticle stage (shared across Intro & Running so the reticle NEVER jumps)
+  const reticleStage = document.createElement('div');
+  reticleStage.className = 'cal-reticle-stage';
+
+  const reticleFrame = document.createElement('div');
+  reticleFrame.className = 'reticle-frame';
+
+  const topLine = document.createElement('div');
+  topLine.className = 'reticle-line reticle-line-top';
+  topLine.setAttribute('aria-hidden', 'true');
+
+  const wordSlot = document.createElement('div');
+  wordSlot.className = 'word-slot';
+
+  const wordDisplay = document.createElement('div');
+  wordDisplay.className = 'word-display';
+  const beforeEl = document.createElement('span');
+  beforeEl.className = 'word-before';
+  const pivotEl = document.createElement('span');
+  pivotEl.className = 'word-pivot';
+  const afterEl = document.createElement('span');
+  afterEl.className = 'word-after';
+  wordDisplay.append(beforeEl, pivotEl, afterEl);
+  wordSlot.append(wordDisplay);
+
+  const bottomLine = document.createElement('div');
+  bottomLine.className = 'reticle-line reticle-line-bottom';
+  bottomLine.setAttribute('aria-hidden', 'true');
+
+  reticleFrame.append(topLine, wordSlot, bottomLine);
+  reticleStage.append(reticleFrame);
+
+  // Result view (shown cleanly in center after Stop)
+  const resultWrap = document.createElement('div');
+  resultWrap.className = 'cal-result-wrap';
+  resultWrap.hidden = true;
+
+  centerArea.append(reticleStage, resultWrap);
+
+  // Bottom dock (fixed structure so height stays calm & predictable)
+  const bottomDock = document.createElement('footer');
+  bottomDock.className = 'cal-bottom-dock';
+
+  overlay.append(topBar, centerArea, bottomDock);
 
   let phase: 'intro' | 'running' | 'result' = 'intro';
   let currentLang: Language = 'ru';
@@ -60,12 +131,27 @@ export function createCalibrationModal(
   let breakdown: CalibrationBreakdown = estimateCalibrationBreakdown(340, START_WPM);
   let selectedComfortWpm = breakdown.comfortWpm;
   let timerId: ReturnType<typeof setTimeout> | null = null;
+  let openState = false;
 
   function stopTimer(): void {
     if (timerId !== null) {
       clearTimeout(timerId);
       timerId = null;
     }
+  }
+
+  function paintFocalWord(rawText: string): void {
+    const parts = splitOrp(rawText);
+    beforeEl.textContent = parts.before;
+    pivotEl.textContent = parts.pivot;
+    afterEl.textContent = parts.after;
+
+    const containerW = wordDisplay.clientWidth || Math.min(window.innerWidth - 32, 860);
+    const rootFontSize = parseFloat(
+      getComputedStyle(document.documentElement).getPropertyValue('--reader-font-size') || '54',
+    );
+    const basePx = window.innerWidth <= 640 ? Math.min(rootFontSize, 44) : rootFontSize;
+    wordDisplay.style.setProperty('--word-scale', String(computeFitWordScale(parts, containerW, basePx)));
   }
 
   function finishTest(): void {
@@ -76,96 +162,89 @@ export function createCalibrationModal(
     render();
   }
 
+  function close(): void {
+    if (!openState) return;
+    stopTimer();
+    openState = false;
+    phase = 'intro';
+    overlay.hidden = true;
+    onDismiss?.();
+  }
+
+  function startRun(): void {
+    stopTimer();
+    tokens = getCalibrationTokens(currentLang);
+    tokenIndex = 0;
+    currentWpm = START_WPM;
+    wordsAtCurrentStep = 0;
+    elapsedAtCurrentStepMs = 0;
+    phase = 'running';
+    render();
+  }
+
+  // Tapping directly on the stage during the test stops immediately
+  reticleStage.addEventListener('click', () => {
+    if (phase === 'running') {
+      finishTest();
+    }
+  });
+
   function render(): void {
     const t = currentT;
     if (!t) return;
+
     titleEl.textContent = t.calTitle;
     closeBtn.setAttribute('aria-label', t.close);
-    body.innerHTML = '';
+    bottomDock.innerHTML = '';
 
     if (phase === 'intro') {
+      liveBadge.hidden = false;
+      liveBadge.textContent = `${START_WPM} → ${MAX_TEST_WPM} ${t.wpmUnit}`;
+      reticleStage.hidden = false;
+      resultWrap.hidden = true;
+      paintFocalWord(t.calReadyWord);
+
       const lead = document.createElement('p');
-      lead.className = 'cal-intro-lead';
+      lead.className = 'cal-dock-lead';
       lead.textContent = t.calIntroLead;
 
       const desc = document.createElement('p');
-      desc.className = 'cal-intro-desc';
+      desc.className = 'cal-dock-desc';
       desc.textContent = t.calIntroDesc;
-
-      const previewBox = document.createElement('div');
-      previewBox.className = 'cal-stage-box';
-      const topBar = document.createElement('div');
-      topBar.className = 'cal-reticle-bar top';
-      const sampleWord = document.createElement('div');
-      sampleWord.className = 'cal-word-display';
-      const parts = splitOrp(currentLang === 'ru' ? 'Приготовились' : 'Ready');
-      sampleWord.innerHTML = `<span class="word-before">${parts.before}</span><span class="word-pivot">${parts.pivot}</span><span class="word-after">${parts.after}</span>`;
-      const bottomBar = document.createElement('div');
-      bottomBar.className = 'cal-reticle-bar bottom';
-      previewBox.append(topBar, sampleWord, bottomBar);
 
       const actions = document.createElement('div');
       actions.className = 'cal-actions';
+
       if (firstLaunchMode) {
         const skipBtn = document.createElement('button');
         skipBtn.type = 'button';
         skipBtn.className = 'ghost-btn';
         skipBtn.textContent = t.calSkipBtn;
-        skipBtn.addEventListener('click', () => dialog.close());
+        skipBtn.addEventListener('click', () => close());
         actions.append(skipBtn);
-      } else {
-        const spacer = document.createElement('span');
-        spacer.className = 'setting-hint';
-        spacer.textContent = `${START_WPM} → ${MAX_TEST_WPM} ${t.wpmUnit} · +${STEP_WPM}`;
-        actions.append(spacer);
       }
 
       const startBtn = document.createElement('button');
       startBtn.type = 'button';
       startBtn.className = 'primary-btn';
       startBtn.textContent = t.calStartBtn;
-      startBtn.autofocus = true;
       startBtn.addEventListener('click', startRun);
 
       actions.append(startBtn);
-      body.append(lead, desc, previewBox, actions);
+      bottomDock.append(lead, desc, actions);
+      startBtn.focus();
       return;
     }
 
     if (phase === 'running') {
-      const stageBox = document.createElement('div');
-      stageBox.className = 'cal-stage-box';
+      liveBadge.hidden = false;
+      liveBadge.textContent = `${currentWpm} ${t.wpmUnit}`;
+      reticleStage.hidden = false;
+      resultWrap.hidden = true;
 
-      const meterRow = document.createElement('div');
-      meterRow.className = 'cal-meter-row';
-      const liveWpmEl = document.createElement('span');
-      liveWpmEl.className = 'cal-live-wpm';
-      liveWpmEl.textContent = `${currentWpm} ${t.wpmUnit}`;
-      const stepHint = document.createElement('span');
-      stepHint.textContent = `+${STEP_WPM} ${t.wpmUnit}`;
-      meterRow.append(liveWpmEl, stepHint);
-
-      const topBar = document.createElement('div');
-      topBar.className = 'cal-reticle-bar top';
-
-      const wordDisplay = document.createElement('div');
-      wordDisplay.className = 'cal-word-display';
-      const beforeEl = document.createElement('span');
-      beforeEl.className = 'word-before';
-      const pivotEl = document.createElement('span');
-      pivotEl.className = 'word-pivot';
-      const afterEl = document.createElement('span');
-      afterEl.className = 'word-after';
-      wordDisplay.append(beforeEl, pivotEl, afterEl);
-
-      const bottomBar = document.createElement('div');
-      bottomBar.className = 'cal-reticle-bar bottom';
-
-      const hintEl = document.createElement('span');
-      hintEl.className = 'setting-hint';
-      hintEl.textContent = t.calRunningHint;
-
-      stageBox.append(meterRow, topBar, wordDisplay, bottomBar, hintEl);
+      const hint = document.createElement('div');
+      hint.className = 'dock-whisper';
+      hint.textContent = t.calRunningHint;
 
       const actions = document.createElement('div');
       actions.className = 'cal-actions';
@@ -174,36 +253,34 @@ export function createCalibrationModal(
       slowerBtn.type = 'button';
       slowerBtn.className = 'ghost-btn';
       slowerBtn.textContent = t.calSlowerBtn;
-      slowerBtn.addEventListener('click', () => {
+      slowerBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
         currentWpm = Math.max(START_WPM, currentWpm - STEP_WPM * 2);
         wordsAtCurrentStep = 0;
         elapsedAtCurrentStepMs = 0;
-        liveWpmEl.textContent = `${currentWpm} ${t.wpmUnit}`;
+        liveBadge.textContent = `${currentWpm} ${t.wpmUnit}`;
       });
 
       const stopBtn = document.createElement('button');
       stopBtn.type = 'button';
       stopBtn.className = 'primary-btn';
       stopBtn.textContent = t.calStopBtn;
-      stopBtn.addEventListener('click', finishTest);
+      stopBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        finishTest();
+      });
 
       actions.append(slowerBtn, stopBtn);
-      body.append(stageBox, actions);
+      bottomDock.append(hint, actions);
 
-      const paintToken = () => {
+      const stepLoop = () => {
         const tk = tokens[tokenIndex % tokens.length];
         if (!tk) {
           finishTest();
           return;
         }
-        const parts = splitOrp(tk.text);
-        beforeEl.textContent = parts.before;
-        pivotEl.textContent = parts.pivot;
-        afterEl.textContent = parts.after;
-        const boxWidth = wordDisplay.clientWidth || Math.min(window.innerWidth - 48, 560);
-        const basePx = window.innerWidth <= 640 ? 32 : 42;
-        wordDisplay.style.setProperty('--word-scale', String(computeFitWordScale(parts, boxWidth, basePx)));
-        liveWpmEl.textContent = `${currentWpm} ${t.wpmUnit}`;
+        paintFocalWord(tk.text);
+        liveBadge.textContent = `${currentWpm} ${t.wpmUnit}`;
 
         const delay = computeChunkDelayMs(
           tokens,
@@ -229,15 +306,20 @@ export function createCalibrationModal(
             currentWpm = Math.min(MAX_TEST_WPM, currentWpm + STEP_WPM);
           }
 
-          paintToken();
+          stepLoop();
         }, delay);
       };
 
-      paintToken();
+      stepLoop();
       return;
     }
 
     // phase === 'result'
+    liveBadge.hidden = true;
+    reticleStage.hidden = true;
+    resultWrap.hidden = false;
+    resultWrap.innerHTML = '';
+
     const heading = document.createElement('p');
     heading.className = 'cal-intro-lead';
     heading.textContent = t.calResultHeading;
@@ -249,7 +331,6 @@ export function createCalibrationModal(
     hero.className = 'cal-result-hero';
     hero.innerHTML = `<span class="cal-result-number">${selectedComfortWpm}</span><span class="cal-result-unit">${t.wpmUnit}</span>`;
 
-    // Fine-tune ±10 WPM right on the result screen
     const nudgePill = document.createElement('div');
     nudgePill.className = 'wpm-pill';
 
@@ -305,6 +386,8 @@ export function createCalibrationModal(
       grid.append(card);
     }
 
+    resultWrap.append(heading, heroRow, breakdownLine, sub, grid);
+
     const actions = document.createElement('div');
     actions.className = 'cal-actions';
 
@@ -320,51 +403,53 @@ export function createCalibrationModal(
     applyBtn.textContent = t.calApplyBtn;
     applyBtn.addEventListener('click', () => {
       onApply(selectedComfortWpm);
-      dialog.close();
+      close();
     });
 
     actions.append(retryBtn, applyBtn);
-    body.append(heading, heroRow, breakdownLine, sub, grid, actions);
+    bottomDock.append(actions);
+    applyBtn.focus();
   }
 
-  function startRun(): void {
-    stopTimer();
-    tokens = getCalibrationTokens(currentLang);
-    tokenIndex = 0;
-    currentWpm = START_WPM;
-    wordsAtCurrentStep = 0;
-    elapsedAtCurrentStepMs = 0;
-    phase = 'running';
-    render();
-  }
-
-  dialog.addEventListener('keydown', (e) => {
-    if (phase === 'running' && e.code === 'Space') {
+  window.addEventListener('keydown', (e) => {
+    if (!openState) return;
+    if (e.code === 'Escape') {
       e.preventDefault();
-      finishTest();
+      close();
+      return;
+    }
+    if (e.code === 'Space') {
+      e.preventDefault();
+      if (phase === 'intro') {
+        startRun();
+      } else if (phase === 'running') {
+        finishTest();
+      }
     }
   });
 
-  dialog.addEventListener('close', () => {
-    stopTimer();
-    phase = 'intro';
-    onDismiss?.();
+  window.addEventListener('resize', () => {
+    if (!openState || phase === 'result') return;
+    const text =
+      phase === 'intro'
+        ? (currentT?.calReadyWord ?? 'Ready')
+        : (tokens[tokenIndex % Math.max(tokens.length, 1)]?.text ?? '');
+    if (text) paintFocalWord(text);
   });
 
   return {
-    dialog,
+    element: overlay,
+    isOpen: () => openState,
     open(lang, t, isFirstLaunch = false) {
       stopTimer();
       currentLang = lang;
       currentT = t;
       firstLaunchMode = isFirstLaunch;
       phase = 'intro';
+      openState = true;
+      overlay.hidden = false;
       render();
-      if (!dialog.open) dialog.showModal();
     },
-    close() {
-      stopTimer();
-      if (dialog.open) dialog.close();
-    },
+    close,
   };
 }

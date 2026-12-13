@@ -1,7 +1,7 @@
 import { APP_VERSION, getLandingPageUrl, resolveGithubRepoUrl } from '../config/app-meta';
 import { DEFAULT_BASE_WPM, getActivePresetId, getSpeedPresets, MAX_WPM, MIN_WPM } from '../core/presets';
-import type { BeatMode, FontId, Language, ReaderSettings, ThemeId } from '../core/types';
-import type { Translations } from '../i18n';
+import type { BeatMode, FontId, ReaderSettings, ThemeId } from '../core/types';
+import { isSupportedLanguage, SUPPORTED_LANGUAGES, type Translations } from '../i18n';
 import {
   DEFAULT_BEAT_VOLUME,
   DEFAULT_FONT_SIZE,
@@ -531,24 +531,27 @@ export function createSettingsModal(callbacks: {
     langCell.className = 'settings-cell';
     const langRow = document.createElement('div');
     langRow.className = 'setting-row';
-    const langLabel = document.createElement('span');
+    const langLabel = document.createElement('label');
     langLabel.className = 'setting-label';
+    langLabel.htmlFor = 'setting-language';
     langLabel.textContent = t.languageLabel;
-    const langSeg = document.createElement('div');
-    langSeg.className = 'segmented lang-segmented';
-    const langs: Array<{ id: Language; label: string }> = [
-      { id: 'ru', label: 'Русский' },
-      { id: 'en', label: 'English' },
-    ];
-    for (const l of langs) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.textContent = l.label;
-      btn.setAttribute('aria-pressed', String(settings.language === l.id));
-      btn.addEventListener('click', () => callbacks.onChange({ language: l.id }));
-      langSeg.append(btn);
+
+    const langSelect = document.createElement('select');
+    langSelect.id = 'setting-language';
+    langSelect.className = 'rx-select';
+    for (const opt of SUPPORTED_LANGUAGES) {
+      const optionEl = document.createElement('option');
+      optionEl.value = opt.code;
+      optionEl.textContent = opt.nativeName;
+      optionEl.selected = settings.language === opt.code;
+      langSelect.append(optionEl);
     }
-    langRow.append(langLabel, langSeg);
+    langSelect.addEventListener('change', () => {
+      if (isSupportedLanguage(langSelect.value)) {
+        callbacks.onChange({ language: langSelect.value });
+      }
+    });
+    langRow.append(langLabel, langSelect);
     langCell.append(langRow);
 
     stageGroup.append(

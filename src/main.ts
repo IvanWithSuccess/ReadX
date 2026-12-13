@@ -35,7 +35,7 @@ import {
   saveSettings,
   setLastBookId,
 } from './storage/settings';
-import { createCalibrationModal } from './ui/calibration-modal';
+import { createCalibrationView } from './ui/calibration-modal';
 import { ICONS } from './ui/icons';
 import { createInstallModal, isRunningStandalone } from './ui/install-modal';
 import { createLibraryModal } from './ui/library-modal';
@@ -303,7 +303,7 @@ async function bootstrap(): Promise<void> {
     onUpdateBookmarkNote: (bookmarkId, note) => void handleUpdateBookmarkNote(bookmarkId, note),
   });
 
-  const calibrationModal = createCalibrationModal(
+  const calibrationView = createCalibrationView(
     (calibratedBaseWpm) => {
       markCalibrationPromptSeen();
       applySettingsPatch({ calibratedBaseWpm, wpm: calibratedBaseWpm });
@@ -365,7 +365,7 @@ async function bootstrap(): Promise<void> {
     libraryModal.dialog,
     tocModal.dialog,
     settingsModal.dialog,
-    calibrationModal.dialog,
+    calibrationView.element,
     installModal.dialog,
   );
 
@@ -681,6 +681,8 @@ async function bootstrap(): Promise<void> {
           showToast(t().errorUnsupported, true);
         } else if (msg === 'EMPTY_BOOK') {
           showToast(t().errorEmpty, true);
+        } else if (msg === 'DRM_PROTECTED') {
+          showToast(t().errorDrm, true);
         } else {
           showToast(t().errorParse, true);
         }
@@ -706,6 +708,8 @@ async function bootstrap(): Promise<void> {
   }
 
   async function handleDeleteBook(id: string): Promise<void> {
+    const target = libraryBooks.find((b) => b.id === id);
+    if (target?.isSample || id.startsWith('sample-')) return;
     await deleteBook(id);
     await refreshLibraryList();
     if (activeBook?.id === id) {
@@ -742,7 +746,7 @@ async function bootstrap(): Promise<void> {
 
   function openCalibration(isFirstLaunch = false): void {
     engine.pause();
-    calibrationModal.open(settings.language, t(), isFirstLaunch);
+    calibrationView.open(settings.language, t(), isFirstLaunch);
   }
 
   function openInstallGuide(): void {
@@ -844,7 +848,7 @@ async function bootstrap(): Promise<void> {
         libraryModal.dialog.open ||
         tocModal.dialog.open ||
         settingsModal.dialog.open ||
-      calibrationModal.dialog.open ||
+        calibrationView.isOpen() ||
         installModal.dialog.open;
       if (anyModalOpen) return;
 

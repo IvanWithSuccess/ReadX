@@ -43,6 +43,9 @@ export function createStage(options: {
   topLine.className = 'reticle-line reticle-line-top';
   topLine.setAttribute('aria-hidden', 'true');
 
+  const wordSlot = document.createElement('div');
+  wordSlot.className = 'word-slot';
+
   const wordDisplay = document.createElement('div');
   wordDisplay.className = 'word-display';
   wordDisplay.setAttribute('role', 'region');
@@ -56,12 +59,13 @@ export function createStage(options: {
   afterEl.className = 'word-after';
 
   wordDisplay.append(beforeEl, pivotEl, afterEl);
+  wordSlot.append(wordDisplay);
 
   const bottomLine = document.createElement('div');
   bottomLine.className = 'reticle-line reticle-line-bottom';
   bottomLine.setAttribute('aria-hidden', 'true');
 
-  frame.append(topLine, wordDisplay, bottomLine);
+  frame.append(topLine, wordSlot, bottomLine);
 
   const contextStrip = document.createElement('div');
   contextStrip.className = 'context-strip';

@@ -4,7 +4,7 @@ export type ThemeId = 'dark' | 'amoled' | 'light' | 'sepia';
 
 export type FontId = 'sans' | 'serif' | 'mono';
 
-export type Language = 'ru' | 'en';
+export type Language = 'en' | 'ru' | 'uk' | 'es' | 'de' | 'fr' | 'pt' | 'pl';
 
 export type SpeedPresetId = 'slow' | 'comfort' | 'fast' | 'turbo';
 

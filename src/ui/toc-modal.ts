@@ -29,7 +29,7 @@ export function createTocModal(callbacks: {
   onUpdateBookmarkNote: (bookmarkId: string, note: string) => void;
 }): TocModalController {
   const dialog = document.createElement('dialog');
-  dialog.className = 'sheet-dialog sheet-left';
+  dialog.className = 'sheet-dialog sheet-right';
   dialog.id = 'toc-dialog';
   dialog.setAttribute('aria-labelledby', 'toc-dialog-title');
   attachLightDismissFallback(dialog);
