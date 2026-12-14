@@ -120,6 +120,8 @@ export interface Translations {
   reticleHint: string;
   contextLabel: string;
   contextHint: string;
+  holdToReadLabel: string;
+  holdToReadHint: string;
   languageLabel: string;
   installPwa: string;
   progressRemaining: string;
@@ -127,8 +129,10 @@ export interface Translations {
   restartBook: string;
   playingWhisperDesktop: string;
   playingWhisperTouch: string;
+  holdingWhisper: string;
   pausedWhisperDesktop: string;
   pausedWhisperTouch: string;
+  pausedWhisperHold: string;
   dropOverlayText: string;
   importingFile: string;
   errorUnsupported: string;

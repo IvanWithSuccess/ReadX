@@ -151,6 +151,20 @@ async function bootstrap(): Promise<void> {
       beatEngine.unlock();
       engine.toggle();
     },
+    onHoldStart: () => {
+      beatEngine.unlock();
+      if (!engine.getIsPlaying()) {
+        engine.play();
+      }
+    },
+    onHoldEnd: () => {
+      if (engine.getIsPlaying()) {
+        engine.pause();
+      }
+    },
+    onGestureUnlock: () => {
+      beatEngine.unlock();
+    },
     onSwipePrev: () => engine.previousSentence(),
     onSwipeNext: () => engine.nextSentence(),
     onRestart: () => {
@@ -515,7 +529,13 @@ async function bootstrap(): Promise<void> {
     scrubberInput.setAttribute('aria-label', tr.progressRemaining);
     dropOverlayCard.textContent = tr.dropOverlayText;
     const isTouch = window.matchMedia?.('(pointer: coarse)').matches ?? false;
-    dockWhisperEl.textContent = isTouch ? tr.pausedWhisperTouch : tr.pausedWhisperDesktop;
+    dockWhisperEl.textContent = isTouch
+      ? settings.holdToRead
+        ? tr.pausedWhisperHold
+        : tr.pausedWhisperTouch
+      : settings.holdToRead
+        ? tr.pausedWhisperHold
+        : tr.pausedWhisperDesktop;
     feedbackNudgeText.textContent = tr.feedbackNudgeText;
     feedbackNudgeBtn.textContent = tr.feedbackNudgeBtn;
     feedbackNudgeDismiss.setAttribute('aria-label', tr.close);

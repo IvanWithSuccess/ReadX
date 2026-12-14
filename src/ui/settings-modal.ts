@@ -517,10 +517,10 @@ export function createSettingsModal(callbacks: {
     const stageHead = document.createElement('div');
     stageHead.className = 'settings-block-head';
     stageHead.innerHTML = `<h2 class="settings-section-title">${t.sectionReading}</h2>`;
-    if (!settings.showReticle || settings.showContext) {
+    if (!settings.showReticle || settings.showContext || settings.holdToRead) {
       stageHead.append(
         createSectionResetButton(t.resetSection, () =>
-          callbacks.onChange({ showReticle: true, showContext: false }),
+          callbacks.onChange({ showReticle: true, showContext: false, holdToRead: false }),
         ),
       );
     }
@@ -569,6 +569,13 @@ export function createSettingsModal(callbacks: {
         t.contextHint,
         settings.showContext,
         (checked) => callbacks.onChange({ showContext: checked }),
+      ),
+      createSwitchCell(
+        'setting-hold-to-read',
+        t.holdToReadLabel,
+        t.holdToReadHint,
+        settings.holdToRead,
+        (checked) => callbacks.onChange({ holdToRead: checked }),
       ),
       langCell,
     );

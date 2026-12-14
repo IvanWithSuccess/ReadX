@@ -58,6 +58,7 @@ export function getDefaultSettings(language?: Language): ReaderSettings {
     orpColor: DEFAULT_ORP_COLOR,
     showReticle: true,
     showContext: false,
+    holdToRead: false,
     beatMode: 'off',
     beatVolume: DEFAULT_BEAT_VOLUME,
     language: language ?? detectBrowserLanguage(),
@@ -88,6 +89,7 @@ export function loadSettings(): ReaderSettings {
           : defaults.orpColor,
       showReticle: typeof parsed.showReticle === 'boolean' ? parsed.showReticle : defaults.showReticle,
       showContext: typeof parsed.showContext === 'boolean' ? parsed.showContext : defaults.showContext,
+      holdToRead: typeof parsed.holdToRead === 'boolean' ? parsed.holdToRead : defaults.holdToRead,
       beatMode: isBeatMode(parsed.beatMode) ? parsed.beatMode : defaults.beatMode,
       beatVolume:
         typeof parsed.beatVolume === 'number' && !Number.isNaN(parsed.beatVolume)

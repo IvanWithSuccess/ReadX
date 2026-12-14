@@ -23,6 +23,9 @@ function isCoarsePointer(): boolean {
 
 export function createStage(options: {
   onStageTap: () => void;
+  onHoldStart: () => void;
+  onHoldEnd: () => void;
+  onGestureUnlock?: () => void;
   onSwipePrev: () => void;
   onSwipeNext: () => void;
   onRestart: () => void;
@@ -71,7 +74,7 @@ export function createStage(options: {
   contextStrip.className = 'context-strip';
   contextStrip.hidden = true;
 
-  // Muted contextual whisper hint (changes cleanly between playing & paused states)
+  // Muted contextual whisper hint (changes cleanly between playing, holding & paused states)
   const whisperEl = document.createElement('div');
   whisperEl.className = 'stage-whisper';
 
@@ -91,18 +94,164 @@ export function createStage(options: {
 
   stage.append(frame, contextStrip, whisperEl, finishedBanner);
 
-  // Touch swipe & tap detection (tap = play/pause, swipe left/right = next/prev sentence)
+  // Gesture state: supports classic Tap, Swipe ←/→, and Hold-to-Read (both dedicated mode & long-press)
+  let latestHoldToReadMode = false;
+  let latestIsPlaying = false;
+  let latestTranslations: Translations | null = null;
+
   let touchStartX = 0;
   let touchStartY = 0;
-  let touchHandled = false;
+  let touchStartAt = 0;
+  let suppressNextClickUntil = 0;
+  let holdTimer: ReturnType<typeof setTimeout> | null = null;
+  let isHolding = false;
+  let activePointerType: 'touch' | 'mouse' | null = null;
+  let swipeCancelledHold = false;
+
+  const HOLD_DELAY_DEDICATED_MS = 70;
+  const HOLD_DELAY_CLASSIC_MS = 260;
+  const MOVE_CANCEL_HOLD_PX = 24;
+  const SWIPE_THRESHOLD_PX = 54;
+
+  function clearHoldTimer(): void {
+    if (holdTimer !== null) {
+      clearTimeout(holdTimer);
+      holdTimer = null;
+    }
+  }
+
+  function updateWhisperText(): void {
+    if (!latestTranslations) return;
+    if (isHolding) {
+      whisperEl.textContent = latestTranslations.holdingWhisper;
+      return;
+    }
+    const touch = isCoarsePointer();
+    whisperEl.textContent = touch
+      ? latestTranslations.playingWhisperTouch
+      : latestTranslations.playingWhisperDesktop;
+  }
+
+  function beginHoldPlay(): void {
+    holdTimer = null;
+    if (swipeCancelledHold) return;
+    isHolding = true;
+    stage.classList.add('is-holding');
+    updateWhisperText();
+    options.onHoldStart();
+  }
+
+  function endHoldPlay(suppressClick: boolean): void {
+    clearHoldTimer();
+    const wasHolding = isHolding;
+    isHolding = false;
+    activePointerType = null;
+    stage.classList.remove('is-holding');
+    if (wasHolding) {
+      if (suppressClick) {
+        suppressNextClickUntil = Date.now() + 450;
+      }
+      options.onHoldEnd();
+      updateWhisperText();
+    }
+  }
+
+  function startPressGesture(
+    x: number,
+    y: number,
+    pointerType: 'touch' | 'mouse',
+    target: EventTarget | null,
+  ): void {
+    if ((target as HTMLElement | null)?.closest('button')) return;
+    clearHoldTimer();
+    options.onGestureUnlock?.();
+
+    touchStartX = x;
+    touchStartY = y;
+    touchStartAt = Date.now();
+    swipeCancelledHold = false;
+    activePointerType = pointerType;
+
+    // Dedicated Hold-to-Read mode starts almost immediately on touch (or mouse when enabled);
+    // in classic Tap mode, a deliberate 260ms touch-hold while paused also starts Hold-to-Read.
+    if (latestHoldToReadMode) {
+      if (!latestIsPlaying) {
+        holdTimer = setTimeout(beginHoldPlay, HOLD_DELAY_DEDICATED_MS);
+      }
+    } else if (pointerType === 'touch' && !latestIsPlaying) {
+      holdTimer = setTimeout(beginHoldPlay, HOLD_DELAY_CLASSIC_MS);
+    }
+  }
+
+  function movePressGesture(x: number, y: number): void {
+    if (activePointerType === null) return;
+    const dx = x - touchStartX;
+    const dy = y - touchStartY;
+    const dist = Math.hypot(dx, dy);
+
+    if (dist > MOVE_CANCEL_HOLD_PX) {
+      clearHoldTimer();
+      // If user immediately swiped horizontally right as hold started (< 200ms), cancel hold for clean swipe
+      if (isHolding && Math.abs(dx) > Math.abs(dy) * 1.3 && Date.now() - touchStartAt < 220) {
+        swipeCancelledHold = true;
+        endHoldPlay(true);
+      }
+    }
+  }
+
+  function finishPressGesture(x: number, y: number, cancelled: boolean): void {
+    if (activePointerType === null) return;
+    const dx = x - touchStartX;
+    const dy = y - touchStartY;
+    const wasHolding = isHolding;
+    const wasTouch = activePointerType === 'touch';
+
+    clearHoldTimer();
+
+    if (wasHolding) {
+      endHoldPlay(true);
+      return;
+    }
+
+    activePointerType = null;
+
+    if (cancelled) return;
+
+    // Horizontal swipe skips sentence
+    if (wasTouch && Math.abs(dx) > SWIPE_THRESHOLD_PX && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      suppressNextClickUntil = Date.now() + 450;
+      if (dx > 0) {
+        options.onSwipePrev();
+      } else {
+        options.onSwipeNext();
+      }
+      return;
+    }
+
+    // In dedicated Hold-to-Read mode, a brief tap while paused should not leave playback running
+    // (user expects hold=play, release=pause); tapping while already playing (e.g. via Play btn) still pauses.
+    if (latestHoldToReadMode && !latestIsPlaying) {
+      suppressNextClickUntil = Date.now() + 450;
+    }
+  }
 
   stage.addEventListener(
     'touchstart',
     (e) => {
+      if (e.touches.length !== 1) {
+        endHoldPlay(true);
+        return;
+      }
+      startPressGesture(e.touches[0].clientX, e.touches[0].clientY, 'touch', e.target);
+    },
+    { passive: true },
+  );
+
+  stage.addEventListener(
+    'touchmove',
+    (e) => {
       if (e.touches.length !== 1) return;
-      touchStartX = e.touches[0].clientX;
-      touchStartY = e.touches[0].clientY;
-      touchHandled = false;
+      movePressGesture(e.touches[0].clientX, e.touches[0].clientY);
     },
     { passive: true },
   );
@@ -110,27 +259,52 @@ export function createStage(options: {
   stage.addEventListener(
     'touchend',
     (e) => {
-      if (e.changedTouches.length !== 1) return;
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      const dy = e.changedTouches[0].clientY - touchStartY;
-      if (Math.abs(dx) > 54 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-        touchHandled = true;
-        if (dx > 0) {
-          options.onSwipePrev();
-        } else {
-          options.onSwipeNext();
-        }
+      if (e.changedTouches.length !== 1) {
+        endHoldPlay(true);
+        return;
       }
+      finishPressGesture(e.changedTouches[0].clientX, e.changedTouches[0].clientY, false);
     },
     { passive: true },
   );
 
+  stage.addEventListener(
+    'touchcancel',
+    () => {
+      finishPressGesture(touchStartX, touchStartY, true);
+    },
+    { passive: true },
+  );
+
+  // Desktop mouse support when Hold-to-Read mode is explicitly enabled
+  stage.addEventListener('mousedown', (e) => {
+    if (e.button !== 0 || !latestHoldToReadMode) return;
+    if (Date.now() < suppressNextClickUntil) return;
+    startPressGesture(e.clientX, e.clientY, 'mouse', e.target);
+  });
+
+  window.addEventListener('mouseup', (e) => {
+    if (activePointerType !== 'mouse') return;
+    finishPressGesture(e.clientX, e.clientY, false);
+  });
+
+  window.addEventListener('blur', () => {
+    if (isHolding || holdTimer !== null) {
+      endHoldPlay(true);
+    }
+  });
+
+  // Suppress native long-press context menu on the reading canvas
+  stage.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
+  });
+
   stage.addEventListener('click', (e) => {
-    if (touchHandled) {
-      touchHandled = false;
+    if (Date.now() < suppressNextClickUntil) {
       return;
     }
     if ((e.target as HTMLElement).closest('button')) return;
+    if (latestHoldToReadMode && !latestIsPlaying) return;
     options.onStageTap();
   });
 
@@ -143,6 +317,10 @@ export function createStage(options: {
     isPlaying: boolean,
     t: Translations,
   ): void {
+    latestHoldToReadMode = settings.holdToRead;
+    latestIsPlaying = isPlaying;
+    latestTranslations = t;
+
     const text = chunk.map((tk) => tk.text).join(' ');
     const parts = splitOrp(text);
 
@@ -185,9 +363,8 @@ export function createStage(options: {
       whisperEl.hidden = true;
     } else {
       finishedBanner.hidden = true;
-      const touch = isCoarsePointer();
       whisperEl.hidden = !isPlaying;
-      whisperEl.textContent = touch ? t.playingWhisperTouch : t.playingWhisperDesktop;
+      updateWhisperText();
     }
   }
 

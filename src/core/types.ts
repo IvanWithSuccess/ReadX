@@ -94,6 +94,7 @@ export interface ReaderSettings {
   orpColor: string;
   showReticle: boolean;
   showContext: boolean;
+  holdToRead: boolean;
   beatMode: BeatMode;
   beatVolume: number;
   language: Language;
