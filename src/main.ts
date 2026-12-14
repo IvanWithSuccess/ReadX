@@ -93,7 +93,7 @@ async function bootstrap(): Promise<void> {
   const brandMark = document.createElement('span');
   brandMark.className = 'brand-mark';
   brandMark.setAttribute('aria-hidden', 'true');
-  brandMark.innerHTML = 'R<span class="accent">X</span>';
+  brandMark.innerHTML = ICONS.brandMark;
 
   const bookHeading = document.createElement('span');
   bookHeading.className = 'book-heading';

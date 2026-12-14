@@ -4,7 +4,7 @@ import type { LandingCopy } from './types';
 
 const LANDING_COPY: Record<Language, LandingCopy> = {
   en: {
-    pageTitle: 'ReadX — About · RSVP Speed Reader',
+    pageTitle: 'Unline — About · RSVP Speed Reader',
     navHow: 'How it works',
     navFeatures: 'Features',
     navInstall: 'Install PWA',
@@ -14,7 +14,7 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
     eyebrow: 'Open Source · Free · Offline PWA',
     heroTitle: 'Read twice as fast — without your eyes chasing lines',
     heroLead:
-      'ReadX flashes one word at a time inside a minimal ORP focal reticle on a blank screen. Your eyes stay still, focus deepens, and PDF, DOCX, EPUB, FB2, TXT, Markdown, HTML, and RTF files open locally and work offline.',
+      'Unline flashes one word at a time inside a minimal ORP focal reticle on a blank screen. Your eyes stay still, focus deepens, and PDF, DOCX, EPUB, FB2, TXT, Markdown, HTML, and RTF files open locally and work offline.',
     demoLabel: 'Live RSVP preview',
     demoPlay: 'Play',
     demoPause: 'Pause',
@@ -73,12 +73,12 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
     ],
     installKicker: 'Installable PWA',
     installTitle: 'Feels like a native app — no app store needed',
-    installSub: 'Add ReadX to your home screen for instant launch and full offline access on flights or commutes.',
+    installSub: 'Add Unline to your home screen for instant launch and full offline access on flights or commutes.',
     iosTitle: 'iPhone & iPad (Safari)',
     iosSteps: [
-      'Open ReadX in Safari and tap the Share button in the toolbar.',
+      'Open Unline in Safari and tap the Share button in the toolbar.',
       'Choose “Add to Home Screen”.',
-      'Confirm — ReadX launches fullscreen right from your home screen.',
+      'Confirm — Unline launches fullscreen right from your home screen.',
     ],
     androidTitle: 'Android & Desktop (Chrome / Edge)',
     androidSteps: [
@@ -88,14 +88,14 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
     ],
     ossTitle: 'Free & open-source under the MIT License',
     ossDesc:
-      'ReadX is completely free, ad-free, tracker-free, and hosted transparently on GitHub Pages. Inspect the source, open an issue, or contribute a pull request.',
+      'Unline is completely free, ad-free, tracker-free, and hosted transparently on GitHub Pages. Inspect the source, open an issue, or contribute a pull request.',
     ossRepoBtn: 'GitHub Repository',
     ossIssuesBtn: 'Issues & Ideas',
     ossReleasesBtn: 'Releases',
-    footerMeta: `ReadX v${APP_VERSION} · MIT License · Zero tracking`,
+    footerMeta: `Unline v${APP_VERSION} · MIT License · Zero tracking`,
   },
   ru: {
-    pageTitle: 'ReadX — О проекте · RSVP-ридер для скорочтения',
+    pageTitle: 'Unline — О проекте · RSVP-ридер для скорочтения',
     navHow: 'Как работает',
     navFeatures: 'Возможности',
     navInstall: 'Установка',
@@ -105,7 +105,7 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
     eyebrow: 'Open Source · Бесплатно · Оффлайн PWA',
     heroTitle: 'Читайте вдвое быстрее — без беготни глаз по строкам',
     heroLead:
-      'ReadX показывает по одному слову в центре пустого экрана с фокусным прицелом ORP. Глаза остаются неподвижными, внимание не рассеивается, а файлы PDF, DOCX, EPUB, FB2, TXT, Markdown, HTML и RTF открываются локально и работают оффлайн.',
+      'Unline показывает по одному слову в центре пустого экрана с фокусным прицелом ORP. Глаза остаются неподвижными, внимание не рассеивается, а файлы PDF, DOCX, EPUB, FB2, TXT, Markdown, HTML и RTF открываются локально и работают оффлайн.',
     demoLabel: 'Живой пример RSVP',
     demoPlay: 'Запустить',
     demoPause: 'Пауза',
@@ -155,7 +155,7 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
       },
       {
         title: 'Закладки к паузам',
-        desc: 'Нажмите B или иконку закладки на паузе — ReadX сохранит точное место, окружающий контекст, метку на шкале и позволит добавить заметку.',
+        desc: 'Нажмите B или иконку закладки на паузе — Unline сохранит точное место, окружающий контекст, метку на шкале и позволит добавить заметку.',
       },
       {
         title: 'Темы и автообновление без потерь',
@@ -164,12 +164,12 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
     ],
     installKicker: 'PWA на телефоне и ПК',
     installTitle: 'Работает как нативное приложение без App Store',
-    installSub: 'Установите ReadX на главный экран — оно запускается мгновенно и открывает библиотеку даже в самолёте.',
+    installSub: 'Установите Unline на главный экран — оно запускается мгновенно и открывает библиотеку даже в самолёте.',
     iosTitle: 'iPhone и iPad (Safari)',
     iosSteps: [
-      'Откройте ReadX в Safari и нажмите кнопку «Поделиться» в нижней панели.',
+      'Откройте Unline в Safari и нажмите кнопку «Поделиться» в нижней панели.',
       'Выберите пункт «На экран „Домой“».',
-      'Подтвердите установку — иконка ReadX появится рядом с остальными приложениями.',
+      'Подтвердите установку — иконка Unline появится рядом с остальными приложениями.',
     ],
     androidTitle: 'Android и Desktop (Chrome / Edge)',
     androidSteps: [
@@ -179,14 +179,14 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
     ],
     ossTitle: 'Свободный и открытый код под лицензией MIT',
     ossDesc:
-      'ReadX полностью бесплатен, не содержит рекламы и телеметрии и хостится прямо на GitHub Pages. Изучайте код, предлагайте идеи или отправляйте Pull Request.',
+      'Unline полностью бесплатен, не содержит рекламы и телеметрии и хостится прямо на GitHub Pages. Изучайте код, предлагайте идеи или отправляйте Pull Request.',
     ossRepoBtn: 'Репозиторий GitHub',
     ossIssuesBtn: 'Идеи и баги',
     ossReleasesBtn: 'Релизы',
-    footerMeta: `ReadX v${APP_VERSION} · MIT License · Без трекеров`,
+    footerMeta: `Unline v${APP_VERSION} · MIT License · Без трекеров`,
   },
   uk: {
-    pageTitle: 'ReadX — Про проєкт · RSVP-рідер для швидкочитання',
+    pageTitle: 'Unline — Про проєкт · RSVP-рідер для швидкочитання',
     navHow: 'Як працює',
     navFeatures: 'Можливості',
     navInstall: 'Встановлення',
@@ -196,7 +196,7 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
     eyebrow: 'Open Source · Безкоштовно · Офлайн PWA',
     heroTitle: 'Читайте вдвічі швидше — без біганини очей по рядках',
     heroLead:
-      'ReadX показує по одному слову в центрі чистого екрана з фокусним прицілом ORP. Очі залишаються нерухомими, концентрація зростає, а файли PDF, DOCX, EPUB, FB2, TXT, Markdown, HTML і RTF працюють локально та офлайн.',
+      'Unline показує по одному слову в центрі чистого екрана з фокусним прицілом ORP. Очі залишаються нерухомими, концентрація зростає, а файли PDF, DOCX, EPUB, FB2, TXT, Markdown, HTML і RTF працюють локально та офлайн.',
     demoLabel: 'Живий приклад RSVP',
     demoPlay: 'Запустити',
     demoPause: 'Пауза',
@@ -246,7 +246,7 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
       },
       {
         title: 'Закладки до пауз',
-        desc: 'Натисніть B або кнопку закладки на паузі — ReadX збереже точну позицію, контекст, позначку на шкалі та нотатку.',
+        desc: 'Натисніть B або кнопку закладки на паузі — Unline збереже точну позицію, контекст, позначку на шкалі та нотатку.',
       },
       {
         title: 'Теми й автооновлення без втрат',
@@ -255,12 +255,12 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
     ],
     installKicker: 'PWA на телефоні та ПК',
     installTitle: 'Працює як нативний застосунок без App Store',
-    installSub: 'Додайте ReadX на головний екран — він запускається миттєво й відкриває бібліотеку навіть у літаку.',
+    installSub: 'Додайте Unline на головний екран — він запускається миттєво й відкриває бібліотеку навіть у літаку.',
     iosTitle: 'iPhone та iPad (Safari)',
     iosSteps: [
-      'Відкрийте ReadX у Safari й натисніть «Поділитися» на нижній панелі.',
+      'Відкрийте Unline у Safari й натисніть «Поділитися» на нижній панелі.',
       'Виберіть «На початковий екран».',
-      'Підтвердіть встановлення — іконка ReadX з’явиться серед інших додатків.',
+      'Підтвердіть встановлення — іконка Unline з’явиться серед інших додатків.',
     ],
     androidTitle: 'Android та Desktop (Chrome / Edge)',
     androidSteps: [
@@ -270,14 +270,14 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
     ],
     ossTitle: 'Вільний відкритий код під ліцензією MIT',
     ossDesc:
-      'ReadX повністю безкоштовний, без реклами та телеметрії й розміщений на GitHub Pages. Вивчайте код, пропонуйте ідеї або надсилайте Pull Request.',
+      'Unline повністю безкоштовний, без реклами та телеметрії й розміщений на GitHub Pages. Вивчайте код, пропонуйте ідеї або надсилайте Pull Request.',
     ossRepoBtn: 'Репозиторій GitHub',
     ossIssuesBtn: 'Ідеї та баги',
     ossReleasesBtn: 'Релізи',
-    footerMeta: `ReadX v${APP_VERSION} · MIT License · Без трекерів`,
+    footerMeta: `Unline v${APP_VERSION} · MIT License · Без трекерів`,
   },
   es: {
-    pageTitle: 'ReadX — Acerca de · Lector rápido RSVP',
+    pageTitle: 'Unline — Acerca de · Lector rápido RSVP',
     navHow: 'Cómo funciona',
     navFeatures: 'Funciones',
     navInstall: 'Instalar PWA',
@@ -287,7 +287,7 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
     eyebrow: 'Open Source · Gratis · PWA sin conexión',
     heroTitle: 'Lee el doble de rápido — sin que tus ojos persigan líneas',
     heroLead:
-      'ReadX muestra una palabra a la vez dentro de una mira focal ORP sobre una pantalla limpia. Tus ojos descansan fijos y tus archivos PDF, DOCX, EPUB, FB2, TXT, Markdown, HTML y RTF funcionan localmente sin conexión.',
+      'Unline muestra una palabra a la vez dentro de una mira focal ORP sobre una pantalla limpia. Tus ojos descansan fijos y tus archivos PDF, DOCX, EPUB, FB2, TXT, Markdown, HTML y RTF funcionan localmente sin conexión.',
     demoLabel: 'Vista previa RSVP',
     demoPlay: 'Iniciar',
     demoPause: 'Pausa',
@@ -346,12 +346,12 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
     ],
     installKicker: 'PWA instalable',
     installTitle: 'Se siente como una app nativa — sin tienda',
-    installSub: 'Añade ReadX a tu pantalla de inicio para abrirlo al instante y leer incluso en modo avión.',
+    installSub: 'Añade Unline a tu pantalla de inicio para abrirlo al instante y leer incluso en modo avión.',
     iosTitle: 'iPhone y iPad (Safari)',
     iosSteps: [
-      'Abre ReadX en Safari y pulsa el botón «Compartir».',
+      'Abre Unline en Safari y pulsa el botón «Compartir».',
       'Elige «Añadir a la pantalla de inicio».',
-      'Confirma — ReadX se abrirá a pantalla completa como una app.',
+      'Confirma — Unline se abrirá a pantalla completa como una app.',
     ],
     androidTitle: 'Android y escritorio (Chrome / Edge)',
     androidSteps: [
@@ -361,14 +361,14 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
     ],
     ossTitle: 'Software libre y de código abierto (MIT)',
     ossDesc:
-      'ReadX es totalmente gratuito, sin anuncios ni telemetría y alojado en GitHub Pages. Revisa el código, sugiere mejoras o envía un Pull Request.',
+      'Unline es totalmente gratuito, sin anuncios ni telemetría y alojado en GitHub Pages. Revisa el código, sugiere mejoras o envía un Pull Request.',
     ossRepoBtn: 'Repositorio GitHub',
     ossIssuesBtn: 'Ideas y errores',
     ossReleasesBtn: 'Versiones',
-    footerMeta: `ReadX v${APP_VERSION} · Licencia MIT · Sin rastreo`,
+    footerMeta: `Unline v${APP_VERSION} · Licencia MIT · Sin rastreo`,
   },
   de: {
-    pageTitle: 'ReadX — Über · RSVP-Schnellleser',
+    pageTitle: 'Unline — Über · RSVP-Schnellleser',
     navHow: 'Prinzip',
     navFeatures: 'Funktionen',
     navInstall: 'PWA installieren',
@@ -378,7 +378,7 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
     eyebrow: 'Open Source · Kostenlos · Offline-PWA',
     heroTitle: 'Doppelt so schnell lesen — ohne Zeilenjagd für die Augen',
     heroLead:
-      'ReadX zeigt Wort für Wort im ruhigen ORP-Fokus auf leerem Bildschirm. Deine Augen bleiben ruhig, der Fokus vertieft sich und PDF-, DOCX-, EPUB-, FB2-, TXT-, Markdown-, HTML- und RTF-Dateien funktionieren lokal und offline.',
+      'Unline zeigt Wort für Wort im ruhigen ORP-Fokus auf leerem Bildschirm. Deine Augen bleiben ruhig, der Fokus vertieft sich und PDF-, DOCX-, EPUB-, FB2-, TXT-, Markdown-, HTML- und RTF-Dateien funktionieren lokal und offline.',
     demoLabel: 'Live-RSVP-Vorschau',
     demoPlay: 'Start',
     demoPause: 'Pause',
@@ -437,12 +437,12 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
     ],
     installKicker: 'Installierbare PWA',
     installTitle: 'Wie eine native App — ganz ohne App Store',
-    installSub: 'Füge ReadX zum Home-Bildschirm hinzu und lies blitzschnell auch im Flugmodus.',
+    installSub: 'Füge Unline zum Home-Bildschirm hinzu und lies blitzschnell auch im Flugmodus.',
     iosTitle: 'iPhone & iPad (Safari)',
     iosSteps: [
-      'Öffne ReadX in Safari und tippe unten auf „Teilen“.',
+      'Öffne Unline in Safari und tippe unten auf „Teilen“.',
       'Wähle „Zum Home-Bildschirm“.',
-      'Bestätige — ReadX startet danach im Vollbild direkt vom Home-Bildschirm.',
+      'Bestätige — Unline startet danach im Vollbild direkt vom Home-Bildschirm.',
     ],
     androidTitle: 'Android & Desktop (Chrome / Edge)',
     androidSteps: [
@@ -452,14 +452,14 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
     ],
     ossTitle: 'Frei & Open Source unter MIT-Lizenz',
     ossDesc:
-      'ReadX ist komplett kostenlos, werbe- und trackingfrei und läuft transparent auf GitHub Pages. Code ansehen, Ideen melden oder Pull Request senden.',
+      'Unline ist komplett kostenlos, werbe- und trackingfrei und läuft transparent auf GitHub Pages. Code ansehen, Ideen melden oder Pull Request senden.',
     ossRepoBtn: 'GitHub-Repository',
     ossIssuesBtn: 'Issues & Ideen',
     ossReleasesBtn: 'Releases',
-    footerMeta: `ReadX v${APP_VERSION} · MIT-Lizenz · Kein Tracking`,
+    footerMeta: `Unline v${APP_VERSION} · MIT-Lizenz · Kein Tracking`,
   },
   fr: {
-    pageTitle: 'ReadX — À propos · Lecteur rapide RSVP',
+    pageTitle: 'Unline — À propos · Lecteur rapide RSVP',
     navHow: 'Principe',
     navFeatures: 'Fonctions',
     navInstall: 'Installer PWA',
@@ -469,7 +469,7 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
     eyebrow: 'Open Source · Gratuit · PWA hors ligne',
     heroTitle: 'Lisez deux fois plus vite — sans balayer les lignes des yeux',
     heroLead:
-      'ReadX affiche un mot à la fois dans un viseur focal ORP sur un écran épuré. Vos yeux restent immobiles, votre attention s’ancre et vos fichiers PDF, DOCX, EPUB, FB2, TXT, Markdown, HTML et RTF fonctionnent localement hors ligne.',
+      'Unline affiche un mot à la fois dans un viseur focal ORP sur un écran épuré. Vos yeux restent immobiles, votre attention s’ancre et vos fichiers PDF, DOCX, EPUB, FB2, TXT, Markdown, HTML et RTF fonctionnent localement hors ligne.',
     demoLabel: 'Aperçu RSVP en direct',
     demoPlay: 'Lancer',
     demoPause: 'Pause',
@@ -528,12 +528,12 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
     ],
     installKicker: 'PWA installable',
     installTitle: 'Comme une app native — sans passer par un store',
-    installSub: 'Ajoutez ReadX à votre écran d’accueil pour lire instantanément même en mode avion.',
+    installSub: 'Ajoutez Unline à votre écran d’accueil pour lire instantanément même en mode avion.',
     iosTitle: 'iPhone et iPad (Safari)',
     iosSteps: [
-      'Ouvrez ReadX dans Safari puis touchez « Partager ».',
+      'Ouvrez Unline dans Safari puis touchez « Partager ».',
       'Choisissez « Sur l’écran d’accueil ».',
-      'Confirmez — ReadX s’ouvre en plein écran depuis votre accueil.',
+      'Confirmez — Unline s’ouvre en plein écran depuis votre accueil.',
     ],
     androidTitle: 'Android et ordinateur (Chrome / Edge)',
     androidSteps: [
@@ -543,14 +543,14 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
     ],
     ossTitle: 'Libre et open source sous licence MIT',
     ossDesc:
-      'ReadX est entièrement gratuit, sans publicité ni télémétrie, hébergé sur GitHub Pages. Explorez le code ou contribuez librement.',
+      'Unline est entièrement gratuit, sans publicité ni télémétrie, hébergé sur GitHub Pages. Explorez le code ou contribuez librement.',
     ossRepoBtn: 'Dépôt GitHub',
     ossIssuesBtn: 'Idées & bugs',
     ossReleasesBtn: 'Versions',
-    footerMeta: `ReadX v${APP_VERSION} · Licence MIT · Zéro traceur`,
+    footerMeta: `Unline v${APP_VERSION} · Licence MIT · Zéro traceur`,
   },
   pt: {
-    pageTitle: 'ReadX — Sobre · Leitor rápido RSVP',
+    pageTitle: 'Unline — Sobre · Leitor rápido RSVP',
     navHow: 'Como funciona',
     navFeatures: 'Recursos',
     navInstall: 'Instalar PWA',
@@ -560,7 +560,7 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
     eyebrow: 'Open Source · Grátis · PWA offline',
     heroTitle: 'Leia duas vezes mais rápido — sem cansar os olhos nas linhas',
     heroLead:
-      'O ReadX exibe uma palavra por vez no centro de uma tela limpa com mira focal ORP. Seus olhos ficam estáveis, o foco aumenta e seus arquivos PDF, DOCX, EPUB, FB2, TXT, Markdown, HTML e RTF funcionam localmente offline.',
+      'O Unline exibe uma palavra por vez no centro de uma tela limpa com mira focal ORP. Seus olhos ficam estáveis, o foco aumenta e seus arquivos PDF, DOCX, EPUB, FB2, TXT, Markdown, HTML e RTF funcionam localmente offline.',
     demoLabel: 'Demonstração RSVP ao vivo',
     demoPlay: 'Iniciar',
     demoPause: 'Pausar',
@@ -619,12 +619,12 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
     ],
     installKicker: 'PWA instalável',
     installTitle: 'Parece um app nativo — sem precisar de loja',
-    installSub: 'Adicione o ReadX à tela inicial para abrir em tela cheia e ler até em modo avião.',
+    installSub: 'Adicione o Unline à tela inicial para abrir em tela cheia e ler até em modo avião.',
     iosTitle: 'iPhone e iPad (Safari)',
     iosSteps: [
-      'Abra o ReadX no Safari e toque em «Compartilhar».',
+      'Abra o Unline no Safari e toque em «Compartilhar».',
       'Escolha «Adicionar à Tela de Início».',
-      'Confirme — o ReadX abrirá em tela cheia direto da tela inicial.',
+      'Confirme — o Unline abrirá em tela cheia direto da tela inicial.',
     ],
     androidTitle: 'Android e desktop (Chrome / Edge)',
     androidSteps: [
@@ -634,14 +634,14 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
     ],
     ossTitle: 'Gratuito e de código aberto (MIT)',
     ossDesc:
-      'O ReadX é totalmente grátis, sem anúncios nem telemetria e hospedado no GitHub Pages. Explore o código ou envie um Pull Request.',
+      'O Unline é totalmente grátis, sem anúncios nem telemetria e hospedado no GitHub Pages. Explore o código ou envie um Pull Request.',
     ossRepoBtn: 'Repositório GitHub',
     ossIssuesBtn: 'Ideias e bugs',
     ossReleasesBtn: 'Versões',
-    footerMeta: `ReadX v${APP_VERSION} · Licença MIT · Sem rastreamento`,
+    footerMeta: `Unline v${APP_VERSION} · Licença MIT · Sem rastreamento`,
   },
   pl: {
-    pageTitle: 'ReadX — O projekcie · Czytnik szybkiego czytania RSVP',
+    pageTitle: 'Unline — O projekcie · Czytnik szybkiego czytania RSVP',
     navHow: 'Jak działa',
     navFeatures: 'Funkcje',
     navInstall: 'Instalacja PWA',
@@ -651,7 +651,7 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
     eyebrow: 'Open Source · Darmowe · PWA offline',
     heroTitle: 'Czytaj dwa razy szybciej — bez biegania oczami po linijkach',
     heroLead:
-      'ReadX wyświetla po jednym słowie w centrum czystego ekranu z punktem skupienia ORP. Oczy pozostają nieruchome, a pliki PDF, DOCX, EPUB, FB2, TXT, Markdown, HTML i RTF działają lokalnie i offline.',
+      'Unline wyświetla po jednym słowie w centrum czystego ekranu z punktem skupienia ORP. Oczy pozostają nieruchome, a pliki PDF, DOCX, EPUB, FB2, TXT, Markdown, HTML i RTF działają lokalnie i offline.',
     demoLabel: 'Podgląd RSVP na żywo',
     demoPlay: 'Start',
     demoPause: 'Pauza',
@@ -710,12 +710,12 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
     ],
     installKicker: 'Instalacja PWA',
     installTitle: 'Działa jak natywna aplikacja — bez sklepu',
-    installSub: 'Dodaj ReadX do ekranu głównego, aby otwierać bibliotekę natychmiast nawet w trybie samolotowym.',
+    installSub: 'Dodaj Unline do ekranu głównego, aby otwierać bibliotekę natychmiast nawet w trybie samolotowym.',
     iosTitle: 'iPhone i iPad (Safari)',
     iosSteps: [
-      'Otwórz ReadX w Safari i dotknij przycisku „Udostępnij”.',
+      'Otwórz Unline w Safari i dotknij przycisku „Udostępnij”.',
       'Wybierz „Do ekranu początkowego”.',
-      'Potwierdź — ReadX uruchomi się pełnoekranowo jak aplikacja.',
+      'Potwierdź — Unline uruchomi się pełnoekranowo jak aplikacja.',
     ],
     androidTitle: 'Android i komputer (Chrome / Edge)',
     androidSteps: [
@@ -725,11 +725,11 @@ const LANDING_COPY: Record<Language, LandingCopy> = {
     ],
     ossTitle: 'Darmowy otwarty kod na licencji MIT',
     ossDesc:
-      'ReadX jest w pełni darmowy, bez reklam i telemetrii, hostowany na GitHub Pages. Przeglądaj kod, zgłaszaj pomysły lub wyślij Pull Request.',
+      'Unline jest w pełni darmowy, bez reklam i telemetrii, hostowany na GitHub Pages. Przeglądaj kod, zgłaszaj pomysły lub wyślij Pull Request.',
     ossRepoBtn: 'Repozytorium GitHub',
     ossIssuesBtn: 'Pomysły i błędy',
     ossReleasesBtn: 'Wydania',
-    footerMeta: `ReadX v${APP_VERSION} · Licencja MIT · Bez śledzenia`,
+    footerMeta: `Unline v${APP_VERSION} · Licencja MIT · Bez śledzenia`,
   },
 };
 

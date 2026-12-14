@@ -1,4 +1,4 @@
-name: Deploy ReadX to GitHub Pages
+name: Deploy Unline to GitHub Pages
 
 on:
   push:

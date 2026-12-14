@@ -30,8 +30,8 @@ describe('Opt-in zero-tracking feedback helpers', () => {
     expect(text).toContain('speed, formats');
     expect(text).toContain('PDF de-hyphenation works great!');
 
-    const url = buildGithubFeedbackUrl(payload, 'https://github.com/IvanWithSuccess/ReadX');
-    expect(url).toContain('https://github.com/IvanWithSuccess/ReadX/issues/new?');
+    const url = buildGithubFeedbackUrl(payload, 'https://github.com/IvanWithSuccess/Unline');
+    expect(url).toContain('https://github.com/IvanWithSuccess/Unline/issues/new?');
     expect(url).toContain('labels=feedback');
     expect(url).toContain('PDF+de-hyphenation');
   });

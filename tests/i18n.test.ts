@@ -18,7 +18,7 @@ describe('Multi-language i18n coverage (8 locales)', () => {
 
     for (const { code } of SUPPORTED_LANGUAGES) {
       const t = getTranslations(code);
-      expect(t.appName).toBe('ReadX');
+      expect(t.appName).toBe('Unline');
       expect(t.calReadyWord.length).toBeGreaterThan(2);
       expect(t.installStepsIos.length).toBe(3);
 

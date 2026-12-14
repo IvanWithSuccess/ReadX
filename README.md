@@ -1,8 +1,8 @@
-# ReadX
+# Unline
 
-**ReadX** is a free, minimalist, open-source **RSVP (Rapid Serial Visual Presentation) speed reader** built as an offline-first Progressive Web App. Use it directly in your browser or install it like a native app on iPhone, Android, macOS, Windows, and Linux.
+**Unline** is a free, minimalist, open-source **RSVP (Rapid Serial Visual Presentation) speed reader** built as an offline-first Progressive Web App. Use it directly in your browser or install it like a native app on iPhone, Android, macOS, Windows, and Linux.
 
-**[Open ReadX](https://ivanwithsuccess.github.io/ReadX/)** · **[Project Overview](https://ivanwithsuccess.github.io/ReadX/about.html)**
+**[Open Unline](https://ivanwithsuccess.github.io/Unline/)** · **[Project Overview](https://ivanwithsuccess.github.io/Unline/about.html)**
 
 ---
 
@@ -10,7 +10,7 @@
 
 - **Zero data collection** — no analytics, no telemetry, no ads, no third-party trackers, and no accounts required.
 - **100% local processing** — all books, pasted articles, covers, bookmarks, notes, settings, and reading progress stay strictly on your device (`IndexedDB` and `localStorage`). Files are never uploaded to any server.
-- **Offline-first PWA** — after the first visit, ReadX works completely offline, including on flights or commutes.
+- **Offline-first PWA** — after the first visit, Unline works completely offline, including on flights or commutes.
 - **Open source (MIT)** — transparent client-side codebase built and deployed directly via GitHub Actions.
 
 ---
@@ -30,8 +30,8 @@
 
 ## Installing as an App (PWA)
 
-- **iPhone / iPad (Safari):** open [ReadX](https://ivanwithsuccess.github.io/ReadX/) → tap **Share** → **Add to Home Screen**.
-- **Android / Desktop (Chrome, Edge):** open [ReadX](https://ivanwithsuccess.github.io/ReadX/) and click the **Install** button in the top bar (or use the browser install icon).
+- **iPhone / iPad (Safari):** open [Unline](https://ivanwithsuccess.github.io/Unline/) → tap **Share** → **Add to Home Screen**.
+- **Android / Desktop (Chrome, Edge):** open [Unline](https://ivanwithsuccess.github.io/Unline/) and click the **Install** button in the top bar (or use the browser install icon).
 
 ---
 

@@ -49,7 +49,7 @@ export function createCalibrationView(
   const brandMark = document.createElement('span');
   brandMark.className = 'brand-mark';
   brandMark.setAttribute('aria-hidden', 'true');
-  brandMark.innerHTML = 'R<span class="accent">X</span>';
+  brandMark.innerHTML = ICONS.brandMark;
   const titleEl = document.createElement('h1');
   titleEl.id = 'cal-view-title';
   titleEl.className = 'cal-top-title';

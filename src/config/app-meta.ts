@@ -9,7 +9,7 @@ export const BUILD_TIME = typeof __BUILD_TIME__ !== 'undefined' ? __BUILD_TIME__
  */
 export const FEEDBACK_ENDPOINT = (import.meta.env?.VITE_FEEDBACK_ENDPOINT ?? '').trim();
 
-const FALLBACK_GITHUB_URL = 'https://github.com/IvanWithSuccess/ReadX';
+const FALLBACK_GITHUB_URL = 'https://github.com/IvanWithSuccess/Unline';
 
 /**
  * Resolves the GitHub repository URL automatically:

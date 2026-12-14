@@ -107,8 +107,14 @@ input:focus-visible {
   letter-spacing: -0.04em;
 }
 
+.brand-link .accent,
 .brand-badge .accent {
   color: var(--orp-color);
+}
+
+.brand-badge svg {
+  width: 22px;
+  height: 22px;
 }
 
 .nav-links {

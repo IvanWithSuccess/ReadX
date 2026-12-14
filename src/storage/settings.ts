@@ -2,10 +2,12 @@ import { DEFAULT_BASE_WPM, MAX_WPM, MIN_WPM } from '../core/presets';
 import type { BeatMode, Language, ReaderSettings, ThemeId } from '../core/types';
 import { isSupportedLanguage } from '../i18n/types';
 
-const SETTINGS_KEY = 'readx.settings.v1';
-const LAST_BOOK_KEY = 'readx.lastBookId.v1';
-const CALIBRATION_SEEN_KEY = 'readx.calibrationSeen.v1';
-const FEEDBACK_STATE_KEY = 'readx.feedbackState.v1';
+const SETTINGS_KEY = 'unline.settings.v1';
+const LEGACY_SETTINGS_KEY = 'readx.settings.v1';
+const LAST_BOOK_KEY = 'unline.lastBookId.v1';
+const CALIBRATION_SEEN_KEY = 'unline.calibrationSeen.v1';
+const LEGACY_CALIBRATION_SEEN_KEY = 'readx.calibrationSeen.v1';
+const FEEDBACK_STATE_KEY = 'unline.feedbackState.v1';
 
 export const FEEDBACK_PROMPT_WORD_THRESHOLD = 250;
 
@@ -65,7 +67,7 @@ export function getDefaultSettings(language?: Language): ReaderSettings {
 export function loadSettings(): ReaderSettings {
   const defaults = getDefaultSettings();
   try {
-    const raw = localStorage.getItem(SETTINGS_KEY);
+    const raw = localStorage.getItem(SETTINGS_KEY) ?? localStorage.getItem(LEGACY_SETTINGS_KEY);
     if (!raw) return defaults;
     const parsed = JSON.parse(raw) as Partial<ReaderSettings>;
     return {
@@ -142,7 +144,10 @@ export function setLastBookId(id: string | null): void {
 
 export function hasSeenCalibrationPrompt(): boolean {
   try {
-    return localStorage.getItem(CALIBRATION_SEEN_KEY) === '1';
+    return (
+      localStorage.getItem(CALIBRATION_SEEN_KEY) === '1' ||
+      localStorage.getItem(LEGACY_CALIBRATION_SEEN_KEY) === '1'
+    );
   } catch {
     return true;
   }

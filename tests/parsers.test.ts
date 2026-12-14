@@ -69,7 +69,7 @@ describe('Book & document parsers', () => {
       <package xmlns="http://www.idpf.org/2007/opf" version="3.0">
         <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
           <dc:title>Speed Reading Guide</dc:title>
-          <dc:creator>ReadX Author</dc:creator>
+          <dc:creator>Unline Author</dc:creator>
           <dc:language>en</dc:language>
         </metadata>
         <manifest>
@@ -96,7 +96,7 @@ describe('Book & document parsers', () => {
 
     const parsed = parseEpubBytes(epubBytes, 'Fallback');
     expect(parsed.title).toBe('Speed Reading Guide');
-    expect(parsed.author).toBe('ReadX Author');
+    expect(parsed.author).toBe('Unline Author');
     expect(parsed.chapters[0].title).toBe('Introduction');
     expect(parsed.tokens.map((t) => t.text)).toContain('effortless.');
   });

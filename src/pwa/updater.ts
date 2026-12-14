@@ -20,7 +20,7 @@ export interface AutoUpdater {
 }
 
 const PERIODIC_CHECK_MS = 30 * 60 * 1000; // 30 minutes
-const RELOAD_GUARD_KEY = 'readx.lastSwReloadAt';
+const RELOAD_GUARD_KEY = 'unline.lastSwReloadAt';
 
 /**
  * Registers the PWA Service Worker with proactive automatic updates:

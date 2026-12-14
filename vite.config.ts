@@ -62,10 +62,10 @@ export default defineConfig({
         'pwa-maskable-512.png',
       ],
       manifest: {
-        name: 'ReadX — RSVP Speed Reader',
-        short_name: 'ReadX',
+        name: 'Unline — RSVP Speed Reader',
+        short_name: 'Unline',
         description:
-          'Minimalist open-source speed-reading PWA with focal ORP reticle. Supports EPUB, FB2, TXT & Markdown offline.',
+          'Minimalist open-source speed-reading PWA with focal ORP reticle. Supports PDF, DOCX, EPUB, FB2, TXT, Markdown, HTML & RTF offline.',
         theme_color: '#0c0d10',
         background_color: '#0c0d10',
         display: 'standalone',

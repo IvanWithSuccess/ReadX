@@ -1,6 +1,6 @@
 import type { BookContent, BookMeta, Bookmark, BookRecord, ParsedBook } from '../core/types';
 
-const DB_NAME = 'readx-library-v1';
+const DB_NAME = 'unline-library-v1';
 const DB_VERSION = 1;
 const META_STORE = 'books_meta';
 const CONTENT_STORE = 'books_content';

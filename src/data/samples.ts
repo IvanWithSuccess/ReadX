@@ -4,8 +4,8 @@ import { parseMarkdown } from '../parsers/text';
 
 const SAMPLES: Record<Language, { title: string; markdown: string }> = {
   en: {
-    title: 'Welcome to ReadX',
-    markdown: `# Welcome to ReadX
+    title: 'Welcome to Unline',
+    markdown: `# Welcome to Unline
 
 ## How Focal Speed Reading Works
 
@@ -15,7 +15,7 @@ Keep your gaze relaxed on the highlighted letter locked inside the center reticl
 
 ## Adaptive Rhythm & Effortless Control
 
-Great speed reading is not a rigid metronome. ReadX automatically adds subtle micro-pauses on commas, sentence endings, paragraph breaks, and longer words so complex ideas still feel natural to absorb.
+Great speed reading is not a rigid metronome. Unline automatically adds subtle micro-pauses on commas, sentence endings, paragraph breaks, and longer words so complex ideas still feel natural to absorb.
 
 Tap anywhere on the screen or press Space to pause at any moment. Use Up and Down arrows to fine-tune pace, press B to drop a bookmark at a pause, or skip back a sentence whenever you want to revisit a detail.
 
@@ -24,8 +24,8 @@ Tap anywhere on the screen or press Space to pause at any moment. Use Up and Dow
 Open the Library button in the top bar to load EPUB, FB2, TXT, or Markdown files — or paste any article straight from your clipboard. Everything stays private on your device and works completely offline.`,
   },
   ru: {
-    title: 'Добро пожаловать в ReadX',
-    markdown: `# Добро пожаловать в ReadX
+    title: 'Добро пожаловать в Unline',
+    markdown: `# Добро пожаловать в Unline
 
 ## Как работает скорочтение с прицелом
 
@@ -35,7 +35,7 @@ Open the Library button in the top bar to load EPUB, FB2, TXT, or Markdown files
 
 ## Умный ритм и контроль
 
-Вам не нужно читать с одинаковой жёсткой задержкой на каждом слове. ReadX автоматически делает короткие микропаузы на запятых, длинных словах, концах предложений и абзацев, чтобы мозг успевал усвоить мысль.
+Вам не нужно читать с одинаковой жёсткой задержкой на каждом слове. Unline автоматически делает короткие микропаузы на запятых, длинных словах, концах предложений и абзацев, чтобы мозг успевал усвоить мысль.
 
 Нажмите в любой точке экрана или клавишу Пробел, чтобы поставить паузу. Стрелки вверх и вниз плавно меняют скорость, клавиша B сохраняет закладку на текущей паузе, а стрелки влево и вправо позволяют мгновенно вернуться назад.
 
@@ -44,8 +44,8 @@ Open the Library button in the top bar to load EPUB, FB2, TXT, or Markdown files
 Откройте библиотеку в верхнем углу, чтобы загрузить книги в форматах EPUB, FB2, TXT или Markdown, либо просто вставьте текст из буфера обмена. Все файлы сохраняются локально прямо в браузере и доступны даже без интернета.`,
   },
   uk: {
-    title: 'Ласкаво просимо до ReadX',
-    markdown: `# Ласкаво просимо до ReadX
+    title: 'Ласкаво просимо до Unline',
+    markdown: `# Ласкаво просимо до Unline
 
 ## Як працює швидкочитання з прицілом
 
@@ -55,7 +55,7 @@ Open the Library button in the top bar to load EPUB, FB2, TXT, or Markdown files
 
 ## Розумний ритм і контроль
 
-ReadX автоматично робить короткі мікропаузи на комах, довгих словах, кінцях речень і абзаців, щоб думки засвоювалися природно й без напруги.
+Unline автоматично робить короткі мікропаузи на комах, довгих словах, кінцях речень і абзаців, щоб думки засвоювалися природно й без напруги.
 
 Торкніться будь-де на екрані або натисніть Пробіл для паузи. Стрілки вгору й униз змінюють темп, клавіша B додає закладку на поточній паузі, а стрілки вліво та вправо миттєво повертають назад.
 
@@ -64,8 +64,8 @@ ReadX автоматично робить короткі мікропаузи н
 Відкрийте бібліотеку вгорі, щоб завантажити файли EPUB, FB2, TXT чи Markdown, або просто вставте текст. Усі книжки зберігаються лише на вашому пристрої та працюють без інтернету.`,
   },
   es: {
-    title: 'Bienvenido a ReadX',
-    markdown: `# Bienvenido a ReadX
+    title: 'Bienvenido a Unline',
+    markdown: `# Bienvenido a Unline
 
 ## Cómo funciona la lectura rápida focal
 
@@ -75,7 +75,7 @@ Mantén la mirada relajada sobre la letra resaltada en el centro de la mira. Ese
 
 ## Ritmo adaptable y control total
 
-ReadX añade micropausas naturales en comas, finales de frase, cambios de párrafo y palabras largas para que la lectura siga resultando fluida y clara.
+Unline añade micropausas naturales en comas, finales de frase, cambios de párrafo y palabras largas para que la lectura siga resultando fluida y clara.
 
 Toca cualquier parte de la pantalla o pulsa Espacio para pausar. Usa las flechas arriba y abajo para ajustar el ritmo, pulsa B para guardar un marcador en la pausa o retrocede una frase cuando quieras repasar un detalle.
 
@@ -84,8 +84,8 @@ Toca cualquier parte de la pantalla o pulsa Espacio para pausar. Usa las flechas
 Abre la Biblioteca en la barra superior para cargar archivos EPUB, FB2, TXT o Markdown, o pega cualquier artículo. Todo permanece privado en tu dispositivo y funciona sin internet.`,
   },
   de: {
-    title: 'Willkommen bei ReadX',
-    markdown: `# Willkommen bei ReadX
+    title: 'Willkommen bei Unline',
+    markdown: `# Willkommen bei Unline
 
 ## So funktioniert fokussiertes Schnelllesen
 
@@ -95,7 +95,7 @@ Lass deinen Blick entspannt auf dem farbig markierten Buchstaben in der Mitte de
 
 ## Smarter Rhythmus und volle Kontrolle
 
-ReadX fügt automatisch feine Mikropausen bei Kommas, Satzenden, Absätzen und langen Wörtern ein, damit auch anspruchsvolle Texte angenehm lesbar bleiben.
+Unline fügt automatisch feine Mikropausen bei Kommas, Satzenden, Absätzen und langen Wörtern ein, damit auch anspruchsvolle Texte angenehm lesbar bleiben.
 
 Tippe irgendwo auf den Bildschirm oder drücke die Leertaste für Pause. Mit den Pfeiltasten steuerst du Tempo und Sprünge, und mit B setzt du direkt bei einer Pause ein Lesezeichen.
 
@@ -104,8 +104,8 @@ Tippe irgendwo auf den Bildschirm oder drücke die Leertaste für Pause. Mit den
 Öffne oben die Bibliothek, um EPUB-, FB2-, TXT- oder Markdown-Dateien zu laden oder Text direkt einzufügen. Alles bleibt privat auf deinem Gerät und funktioniert komplett offline.`,
   },
   fr: {
-    title: 'Bienvenue dans ReadX',
-    markdown: `# Bienvenue dans ReadX
+    title: 'Bienvenue dans Unline',
+    markdown: `# Bienvenue dans Unline
 
 ## Comment fonctionne la lecture rapide focale
 
@@ -115,7 +115,7 @@ Gardez le regard posé calmement sur la lettre mise en évidence au centre de la
 
 ## Rythme adaptatif et contrôle simple
 
-ReadX ajoute automatiquement de légères micropauses sur la ponctuation, les fins de phrase, les paragraphes et les mots longs afin que la compréhension reste fluide.
+Unline ajoute automatiquement de légères micropauses sur la ponctuation, les fins de phrase, les paragraphes et les mots longs afin que la compréhension reste fluide.
 
 Touchez n’importe où sur l’écran ou appuyez sur Espace pour mettre en pause. Ajustez la vitesse avec les flèches haut et bas, ou appuyez sur B pour enregistrer un signet.
 
@@ -124,8 +124,8 @@ Touchez n’importe où sur l’écran ou appuyez sur Espace pour mettre en paus
 Ouvrez la Bibliothèque en haut pour importer vos fichiers EPUB, FB2, TXT ou Markdown, ou collez directement un article. Tout reste privé sur votre appareil et fonctionne sans connexion.`,
   },
   pt: {
-    title: 'Bem-vindo ao ReadX',
-    markdown: `# Bem-vindo ao ReadX
+    title: 'Bem-vindo ao Unline',
+    markdown: `# Bem-vindo ao Unline
 
 ## Como funciona a leitura rápida focal
 
@@ -135,7 +135,7 @@ Mantenha o olhar relaxado na letra destacada exatamente entre as marcas da mira.
 
 ## Ritmo inteligente e controle simples
 
-O ReadX adiciona micropausas naturais em vírgulas, finais de frase, parágrafos e palavras longas para manter a leitura confortável mesmo em ritmos altos.
+O Unline adiciona micropausas naturais em vírgulas, finais de frase, parágrafos e palavras longas para manter a leitura confortável mesmo em ritmos altos.
 
 Toque em qualquer ponto da tela ou pressione Espaço para pausar. Use as setas para ajustar a velocidade e pressione B para salvar um marcador na pausa atual.
 
@@ -144,8 +144,8 @@ Toque em qualquer ponto da tela ou pressione Espaço para pausar. Use as setas p
 Abra a Biblioteca no topo para carregar arquivos EPUB, FB2, TXT ou Markdown, ou cole qualquer texto. Tudo fica salvo apenas no seu dispositivo e funciona sem internet.`,
   },
   pl: {
-    title: 'Witaj w ReadX',
-    markdown: `# Witaj w ReadX
+    title: 'Witaj w Unline',
+    markdown: `# Witaj w Unline
 
 ## Jak działa szybkie czytanie z celownikiem
 
@@ -155,7 +155,7 @@ Utrzymuj wzrok spokojnie na wyróżnionej literze pośrodku celownika. To optyma
 
 ## Inteligentny rytm i wygoda
 
-ReadX automatycznie dodaje subtelne mikropauzy przy przecinkach, końcach zdań, akapitach i dłuższych słowach, aby treść pozostała lekka w odbiorze.
+Unline automatycznie dodaje subtelne mikropauzy przy przecinkach, końcach zdań, akapitach i dłuższych słowach, aby treść pozostała lekka w odbiorze.
 
 Dotknij dowolnego miejsca na ekranie lub naciśnij Spację, aby zatrzymać. Strzałki zmieniają tempo i pozycję, a klawisz B zapisuje zakładkę w miejscu pauzy.
 
@@ -176,7 +176,7 @@ const CALIBRATIONS: Record<Language, string[]> = {
     'As long as you still follow the thread of each sentence and understand the ideas clearly, stay relaxed and keep going.',
     'The moment words flash faster than you can comfortably assemble into meaning, simply press Stop.',
     'We automatically roll back for reaction overshoot, since people usually tap Stop a moment after the speed has already crossed their real ceiling.',
-    'From that calibrated point, ReadX builds four tailored presets: Deep for dense study, Comfort for everyday reading, Fast for articles, and Sprint for skimming.',
+    'From that calibrated point, Unline builds four tailored presets: Deep for dense study, Comfort for everyday reading, Fast for articles, and Sprint for skimming.',
     'Most readers settle comfortably between two hundred sixty and four hundred twenty words per minute, and that zone expands naturally with regular practice.',
     'Even ten quiet minutes of focused reading a day reduces eye strain and makes long essays, reports, and novels feel much lighter.',
   ],
@@ -190,7 +190,7 @@ const CALIBRATIONS: Record<Language, string[]> = {
     'Пока вы улавливаете смысл предложений и понимаете, о чём идёт речь, продолжайте читать спокойно и ровно.',
     'Как только заметите, что слова мелькают быстрее, чем вы успеваете собирать их в понятную мысль — спокойно нажмите «Стоп».',
     'Мы автоматически сделаем откат назад с учётом времени вашей реакции, потому что обычно человек нажимает остановку уже после того, как скорость слегка перешагнула предел.',
-    'На основе этой точки ReadX соберёт четыре персональных режима: вдумчивый для сложных книг, комфортный на каждый день, быстрый для статей и турбо для беглого просмотра.',
+    'На основе этой точки Unline соберёт четыре персональных режима: вдумчивый для сложных книг, комфортный на каждый день, быстрый для статей и турбо для беглого просмотра.',
     'Большинство читателей уверенно держат темп от двухсот шестидесяти до четырёхсот двадцати слов в минуту, а за пару недель спокойной практики этот диапазон мягко расширяется.',
     'Даже десять минут чтения в день без суеты снижают усталость глаз и позволяют с удовольствием проходить большие книги, эссе и рабочие документы.',
   ],
@@ -204,7 +204,7 @@ const CALIBRATIONS: Record<Language, string[]> = {
     'Поки ви ясно вловлюєте нитку розповіді та розумієте кожну думку, читайте спокійно й рівно.',
     'Щойно слова почнуть змінюватися швидше, ніж ви встигаєте збирати їх у зрозумілий зміст — натисніть «Стоп».',
     'Ми автоматично зробимо відкат назад із урахуванням часу реакції, адже зазвичай людина зупиняє тест трохи після перетину реальної межі.',
-    'На основі цієї точки ReadX створить чотири персональні режими: вдумливий, комфортний, швидкий і турбо.',
+    'На основі цієї точки Unline створить чотири персональні режими: вдумливий, комфортний, швидкий і турбо.',
     'Більшість читачів упевнено тримають темп від двохсот шістдесяти до чотирьохсот двадцяти слів на хвилину, і з практикою ця межа зростає.',
     'Навіть десять спокійних хвилин зосередженого читання щодня зменшують втому очей і роблять довгі тексти легшими.',
   ],
@@ -218,7 +218,7 @@ const CALIBRATIONS: Record<Language, string[]> = {
     'Mientras sigas con claridad el hilo de cada oración y comprendas las ideas, mantén la calma y continúa.',
     'En el momento en que las palabras pasen demasiado rápido para enlazar el sentido, simplemente pulsa Detener.',
     'Compensamos automáticamente el margen de reacción, ya que normalmente se pulsa el botón un instante después de superar el límite real.',
-    'A partir de ese punto, ReadX genera cuatro modos a tu medida: Profundo, Cómodo, Rápido y Turbo.',
+    'A partir de ese punto, Unline genera cuatro modos a tu medida: Profundo, Cómodo, Rápido y Turbo.',
     'La mayoría de lectores se siente cómoda entre doscientas sesenta y cuatrocientas veinte palabras por minuto, y esa marca crece con la práctica.',
     'Incluso diez minutos diarios de lectura enfocada reducen la fatiga visual y hacen mucho más ligeros los textos largos.',
   ],
@@ -232,7 +232,7 @@ const CALIBRATIONS: Record<Language, string[]> = {
     'Solange du dem roten Faden folgst und jeden Gedanken klar verstehst, bleib entspannt und lies ruhig weiter.',
     'Sobald die Wörter schneller vorbeiziehen, als du den Sinn bequem zusammensetzen kannst, drücke einfach Stopp.',
     'Wir rechnen den Reaktionspuffer automatisch zurück, weil man meistens erst kurz nach dem eigentlichen Limit auf Stopp tippt.',
-    'Auf dieser Basis erstellt ReadX vier persönliche Stufen: Ruhig für Fachliteratur, Komfort für den Alltag, Schnell für Artikel und Turbo.',
+    'Auf dieser Basis erstellt Unline vier persönliche Stufen: Ruhig für Fachliteratur, Komfort für den Alltag, Schnell für Artikel und Turbo.',
     'Die meisten Leser fühlen sich zwischen zweihundertsechzig und vierhundertzwanzig Wörtern pro Minute wohl — und mit etwas Übung steigt dieser Wert.',
     'Schon zehn ruhige Minuten fokussiertes Lesen am Tag entlasten die Augen und machen lange Bücher spürbar leichter.',
   ],
@@ -246,7 +246,7 @@ const CALIBRATIONS: Record<Language, string[]> = {
     'Tant que vous suivez clairement le fil des idées et comprenez chaque phrase, restez détendu et poursuivez.',
     'Dès que les mots défilent plus vite que vous ne pouvez assembler leur sens, appuyez simplement sur Stop.',
     'Nous déduisons automatiquement le délai de réaction, car on appuie généralement un instant après avoir dépassé sa vraie limite.',
-    'À partir de ce repère, ReadX crée quatre modes sur mesure : Posé, Confort, Rapide et Turbo.',
+    'À partir de ce repère, Unline crée quatre modes sur mesure : Posé, Confort, Rapide et Turbo.',
     'La plupart des lecteurs trouvent leur aise entre deux cent soixante et quatre cent vingt mots par minute, et ce confort progresse avec la pratique.',
     'Même dix minutes de lecture concentrée par jour réduisent la fatigue visuelle et rendent les longs textes beaucoup plus agréables.',
   ],
@@ -260,7 +260,7 @@ const CALIBRATIONS: Record<Language, string[]> = {
     'Enquanto você acompanhar o fio da história e entender bem cada ideia, permaneça tranquilo e continue lendo.',
     'No instante em que as palavras passarem mais rápido do que você consegue unir o sentido, toque em Parar.',
     'Descontamos automaticamente o tempo de reação, pois quase sempre tocamos em Parar um pouco depois de cruzar o limite real.',
-    'Com essa referência, o ReadX monta quatro modos sob medida: Calmo, Conforto, Rápido e Turbo.',
+    'Com essa referência, o Unline monta quatro modos sob medida: Calmo, Conforto, Rápido e Turbo.',
     'A maioria dos leitores fica confortável entre duzentas e sessenta e quatrocentas e vinte palavras por minuto, evoluindo com a prática.',
     'Apenas dez minutos de leitura focada por dia já reduzem o cansaço visual e tornam textos longos muito mais leves.',
   ],
@@ -274,7 +274,7 @@ const CALIBRATIONS: Record<Language, string[]> = {
     'Dopóki swobodnie śledzisz wątek i rozumiesz każde zdanie, zachowaj spokój i czytaj dalej.',
     'Gdy tylko słowa zaczną migać szybciej, niż potrafisz złożyć je w czytelny sens, po prostu naciśnij Stop.',
     'Automatycznie odejmujemy zapas na czas reakcji, ponieważ zwykle naciskamy Stop chwilę po przekroczeniu realnej granicy.',
-    'Na tej podstawie ReadX przygotuje cztery dopasowane tryby: Uważnie, Komfort, Szybko oraz Turbo.',
+    'Na tej podstawie Unline przygotuje cztery dopasowane tryby: Uważnie, Komfort, Szybko oraz Turbo.',
     'Większość czytelników czuje się pewnie między dwustu sześćdziesięcioma a czterystu dwudziestoma słowami na minutę, a praktyka ten zakres poszerza.',
     'Nawet dziesięć minut spokojnego, skupionego czytania dziennie zmniejsza zmęczenie oczu i ułatwia lekturę długich tekstów.',
   ],
@@ -283,7 +283,7 @@ const CALIBRATIONS: Record<Language, string[]> = {
 export function getSampleBook(lang: Language): ParsedBook {
   const entry = SAMPLES[lang] ?? SAMPLES.en;
   const book = parseMarkdown(entry.markdown, entry.title, 'md');
-  book.author = 'ReadX Guide';
+  book.author = 'Unline Guide';
   book.language = lang;
   return book;
 }

@@ -415,7 +415,7 @@ export function createSettingsModal(callbacks: {
       btn.className = 'theme-card';
       btn.setAttribute('aria-pressed', String(settings.theme === item.id));
       btn.innerHTML = `
-        <span class="theme-preview ${item.id}" aria-hidden="true">R<span class="orp">X</span></span>
+        <span class="theme-preview ${item.id}" aria-hidden="true">un<span class="orp">l</span>ine</span>
         <span>${item.label}</span>
       `;
       btn.addEventListener('click', () => callbacks.onChange({ theme: item.id }));
